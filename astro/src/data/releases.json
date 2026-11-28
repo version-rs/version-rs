@@ -1611,7 +1611,7 @@
           "description": "Area: Our favorite opsem complication"
         }
       ],
-      "days_old": 8
+      "days_old": 9
     },
     {
       "title": "stabilize `Box::new_uninit_in` and `Box::new_zeroed_in`",
@@ -1677,7 +1677,7 @@
           "description": "Area: `[T]` and `Vec<T>`"
         }
       ],
-      "days_old": 10
+      "days_old": 11
     },
     {
       "title": "Stabilize stack-protector (try 2)",
@@ -1714,7 +1714,7 @@
           "description": "Project group: Exploit mitigations"
         }
       ],
-      "days_old": 18
+      "days_old": 19
     },
     {
       "title": "Stabilize `core::time::Duration::as_millis_f{32,64}`",
@@ -1842,7 +1842,7 @@
           "description": "This language change does not need a Reference PR."
         }
       ],
-      "days_old": 46
+      "days_old": 47
     },
     {
       "title": "Stabilize `#[diagnostic::on_unknown]`",
@@ -2049,7 +2049,7 @@
           "description": "Area: random data generation support"
         }
       ],
-      "days_old": 181
+      "days_old": 182
     },
     {
       "title": "Stabilize `tcp_deferaccept`",
@@ -2091,7 +2091,7 @@
           "description": "Status: Awaiting decision from T-lang"
         }
       ],
-      "days_old": 238
+      "days_old": 239
     },
     {
       "title": "Stabilize rustdoc `--merge` `--parts-out-dir`, and `--include-parts-dir` options",
@@ -2137,7 +2137,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 296
+      "days_old": 297
     },
     {
       "title": "Stabilize `refcell_try_map`",
@@ -2212,7 +2212,7 @@
           "description": "Relevant for the Rust-for-Linux project"
         }
       ],
-      "days_old": 329
+      "days_old": 330
     },
     {
       "title": "Stabilize `doc_cfg` feature",
@@ -2298,7 +2298,7 @@
           "description": "Area: compiler-builtins (https://github.com/rust-lang/compiler-builtins)"
         }
       ],
-      "days_old": 386
+      "days_old": 387
     },
     {
       "title": "Stabilize Frontmatter",
@@ -2438,7 +2438,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 543
+      "days_old": 544
     },
     {
       "title": "Stabilize `fn_align`: `#[align(N)]` on functions",
@@ -2479,7 +2479,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 582
+      "days_old": 583
     },
     {
       "title": "Stabilize `offset_of_slice`",
@@ -2504,7 +2504,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 595
+      "days_old": 596
     },
     {
       "title": "Stabilize `derive(CoercePointee)`",
