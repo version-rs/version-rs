@@ -1557,7 +1557,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 5
+      "days_old": 6
     },
     {
       "title": "Stabilize the order of query result encoding by sorting query results during encoding",
@@ -1574,12 +1574,12 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         },
         {
-          "name": "S-waiting-on-perf",
-          "description": "Status: Waiting on a perf run to be completed."
-        },
-        {
           "name": "A-query-system",
           "description": "Area: The rustc query system (https://rustc-dev-guide.rust-lang.org/query.html)"
+        },
+        {
+          "name": "perf-regression",
+          "description": "Performance regression."
         }
       ],
       "days_old": 6
@@ -1648,7 +1648,7 @@
           "description": "Area: Our favorite opsem complication"
         }
       ],
-      "days_old": 11
+      "days_old": 12
     },
     {
       "title": "Stabilize `Vec::repeat{_in}`",
@@ -1883,7 +1883,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 58
+      "days_old": 59
     },
     {
       "title": "Stabilize `iter_advance_by`",
@@ -2024,7 +2024,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 149
+      "days_old": 150
     },
     {
       "title": "Stabilize `Rng` and `SystemRng`",
@@ -2162,7 +2162,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 298
+      "days_old": 299
     },
     {
       "title": "Stabilize `proc_macro_value` feature",
@@ -2253,7 +2253,7 @@
           "description": "Relevant to the rustdoc-frontend team, which will review and decide on the web UI/UX output."
         }
       ],
-      "days_old": 348
+      "days_old": 349
     },
     {
       "title": "Stabilize the `supertrait_item_shadowing` feature",
@@ -2388,7 +2388,7 @@
           "description": "Status: Waiting on approved PRs to documentation before merging"
         }
       ],
-      "days_old": 526
+      "days_old": 527
     },
     {
       "title": "Stabilize the `breakpoint` function",
