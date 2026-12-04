@@ -1627,7 +1627,7 @@
           "description": "Area: Our favorite opsem complication"
         }
       ],
-      "days_old": 15
+      "days_old": 16
     },
     {
       "title": "Stabilize `Vec::repeat{_in}`",
@@ -1660,7 +1660,7 @@
           "description": "Area: `[T]` and `Vec<T>`"
         }
       ],
-      "days_old": 16
+      "days_old": 17
     },
     {
       "title": "Stabilize stack-protector (try 2)",
@@ -1697,7 +1697,7 @@
           "description": "Project group: Exploit mitigations"
         }
       ],
-      "days_old": 24
+      "days_old": 25
     },
     {
       "title": "Stabilize `core::time::Duration::as_millis_f{32,64}`",
@@ -1743,7 +1743,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 31
+      "days_old": 32
     },
     {
       "title": "stabilize unchecked_disjoint_bitor",
@@ -1789,8 +1789,12 @@
           "description": "Relevant to the bootstrap subteam: Rust's build system (x.py and src/bootstrap)"
         },
         {
-          "name": "S-waiting-on-review",
-          "description": "Status: Awaiting review from the assignee but also interested parties."
+          "name": "S-waiting-on-bors",
+          "description": "Status: Waiting on bors to run and complete tests. Bors will change the label on completion."
+        },
+        {
+          "name": "T-infra",
+          "description": "Relevant to the infrastructure team, which will review and decide on the PR/issue."
         },
         {
           "name": "disposition-merge",
@@ -1809,8 +1813,16 @@
           "description": "Relevant to the types team, which will review and decide on the PR/issue."
         },
         {
+          "name": "A-CI",
+          "description": "Area: Our Github Actions CI"
+        },
+        {
           "name": "A-compiletest",
           "description": "Area: The compiletest test runner"
+        },
+        {
+          "name": "A-rustc-dev-guide",
+          "description": "Area: rustc-dev-guide"
         },
         {
           "name": "I-lang-radar",
@@ -1825,7 +1837,7 @@
           "description": "This language change does not need a Reference PR."
         }
       ],
-      "days_old": 52
+      "days_old": 53
     },
     {
       "title": "Stabilize `#[diagnostic::on_unknown]`",
@@ -1891,7 +1903,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 69
+      "days_old": 70
     },
     {
       "title": "Stabilize `std::os::unix::process::CommandExt::chroot` (`process_chroot`)",
@@ -1924,7 +1936,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 74
+      "days_old": 75
     },
     {
       "title": "Stabilize `core::io::{Error(Kind), IoSlice(Mut), Result}`",
@@ -2003,7 +2015,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 153
+      "days_old": 154
     },
     {
       "title": "Stabilize `Rng` and `SystemRng`",
@@ -2032,7 +2044,7 @@
           "description": "Area: random data generation support"
         }
       ],
-      "days_old": 187
+      "days_old": 188
     },
     {
       "title": "Stabilize `tcp_deferaccept`",
@@ -2074,7 +2086,7 @@
           "description": "Status: Awaiting decision from T-lang"
         }
       ],
-      "days_old": 244
+      "days_old": 245
     },
     {
       "title": "Stabilize rustdoc `--merge` `--parts-out-dir`, and `--include-parts-dir` options",
@@ -2099,7 +2111,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 286
+      "days_old": 287
     },
     {
       "title": "Stabilize -Zinstrument-mcount",
@@ -2120,7 +2132,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 302
+      "days_old": 303
     },
     {
       "title": "Stabilize `refcell_try_map`",
@@ -2232,7 +2244,7 @@
           "description": "Relevant to the rustdoc-frontend team, which will review and decide on the web UI/UX output."
         }
       ],
-      "days_old": 352
+      "days_old": 353
     },
     {
       "title": "Stabilize the `supertrait_item_shadowing` feature",
@@ -2367,7 +2379,7 @@
           "description": "Status: Waiting on approved PRs to documentation before merging"
         }
       ],
-      "days_old": 530
+      "days_old": 531
     },
     {
       "title": "Stabilize the `breakpoint` function",
@@ -2421,7 +2433,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 549
+      "days_old": 550
     },
     {
       "title": "Stabilize `fn_align`: `#[align(N)]` on functions",
@@ -2462,7 +2474,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 588
+      "days_old": 589
     },
     {
       "title": "Stabilize `offset_of_slice`",
@@ -2487,7 +2499,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 601
+      "days_old": 602
     },
     {
       "title": "Stabilize `derive(CoercePointee)`",
