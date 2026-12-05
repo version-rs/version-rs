@@ -1569,7 +1569,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 10
+      "days_old": 11
     },
     {
       "title": "Stabilize the order of query result encoding by sorting query results during encoding",
@@ -1801,7 +1801,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 63
+      "days_old": 64
     },
     {
       "title": "Stabilize `iter_advance_by`",
@@ -2080,7 +2080,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 303
+      "days_old": 304
     },
     {
       "title": "Stabilize `proc_macro_value` feature",
