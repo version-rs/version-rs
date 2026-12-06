@@ -1569,7 +1569,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 11
+      "days_old": 12
     },
     {
       "title": "Stabilize the order of query result encoding by sorting query results during encoding",
@@ -1801,7 +1801,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 64
+      "days_old": 65
     },
     {
       "title": "Stabilize `iter_advance_by`",
@@ -2080,7 +2080,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 304
+      "days_old": 305
     },
     {
       "title": "Stabilize `proc_macro_value` feature",
@@ -2105,7 +2105,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 306
+      "days_old": 307
     },
     {
       "title": "Stabilize `-Zdebuginfo-compression` as `-Cdebuginfo-compression`",
