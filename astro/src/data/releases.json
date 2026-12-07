@@ -1432,6 +1432,12 @@
       "release_name": "beta",
       "issues": [
         {
+          "title": "Tracking issue for release notes of #163458: stabilize {Rc, Arc}::is_unique",
+          "number": 164905,
+          "html_url": "https://github.com/rust-lang/rust/issues/164905",
+          "days_ago": 0
+        },
+        {
           "title": "Lower UEFI targets through LLVM's *uefi triple",
           "number": 164716,
           "html_url": "https://github.com/rust-lang/rust/pull/164716",
@@ -1569,7 +1575,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 12
+      "days_old": 13
     },
     {
       "title": "Stabilize the order of query result encoding by sorting query results during encoding",
@@ -1627,7 +1633,7 @@
           "description": "Area: Our favorite opsem complication"
         }
       ],
-      "days_old": 18
+      "days_old": 19
     },
     {
       "title": "Stabilize `Vec::repeat{_in}`",
@@ -1801,7 +1807,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 65
+      "days_old": 66
     },
     {
       "title": "Stabilize `iter_advance_by`",
@@ -1942,7 +1948,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 156
+      "days_old": 157
     },
     {
       "title": "Stabilize `Rng` and `SystemRng`",
@@ -2080,7 +2086,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 305
+      "days_old": 306
     },
     {
       "title": "Stabilize `proc_macro_value` feature",
@@ -2171,7 +2177,7 @@
           "description": "Relevant to the rustdoc-frontend team, which will review and decide on the web UI/UX output."
         }
       ],
-      "days_old": 355
+      "days_old": 356
     },
     {
       "title": "Stabilize the `supertrait_item_shadowing` feature",
