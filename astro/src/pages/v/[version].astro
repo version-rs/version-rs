@@ -1,53 +1,64 @@
 ---
 import Layout from '@/layouts/Layout.astro'
 import { Badge } from '@/components/ui/badge'
+import { CopyCommand } from '@/components/ui/copy-command'
 import BadgeAccordion from '@/components/badge-accordion/badge-accordion'
 import { parseChangelog, renderChangelogHtml, convertInlineMarkdown } from '@/lib/changelog'
-
-type Release = {
-  version: string
-  date: string
-  is_unreleased?: boolean
-  changelog_md: string
-  url?: string
-  branch_date: string
-  release_name?: string
-  issues?: Array<{ title: string; number: number; html_url: string; days_ago: number }>
-}
+import { formatReleaseDate, getChannelBadgeStyle, type ChannelType, type Release } from '@/lib/releases'
+import { loadReleasesData } from '@/lib/releases-data'
 
 export async function getStaticPaths() {
-  let releases: Release[] = []
+  const { releases, current_versions: currentVersions } = loadReleasesData()
+  const latestStable = currentVersions.stable
 
-  try {
-    const fs = await import('node:fs')
-    const path = await import('node:path')
-    const jsonPath = path.resolve(process.cwd(), 'src/data/releases.json')
-    if (fs.existsSync(jsonPath)) {
-      const raw = fs.readFileSync(jsonPath, 'utf-8')
-      const parsed = JSON.parse(raw)
-      releases = parsed.releases || []
-    }
-  } catch (e) {
-    console.log('No releases.json found')
-  }
-
-  return releases.map(release => ({
+  return releases.map((release, index) => ({
     params: { version: release.version },
-    props: { release }
+    props: {
+      release,
+      prevVersion: index > 0 ? releases[index - 1].version : null,
+      nextVersion: index < releases.length - 1 ? releases[index + 1].version : null,
+      isLatestStable: !release.is_unreleased && release.version === latestStable,
+    },
   }))
 }
 
-const { release } = Astro.props
+interface Props {
+  release: Release
+  prevVersion: string | null
+  nextVersion: string | null
+  isLatestStable: boolean
+}
+
+const { release, prevVersion, nextVersion, isLatestStable } = Astro.props
 const pageTitle = `Rust ${release.version} Changelog`
 const categorized = parseChangelog(release.changelog_md)
+const totalChanges = categorized.reduce((sum, group) => sum + group.items.length, 0)
+
+let channel: ChannelType | null = null
+if (release.is_unreleased) {
+  if (release.release_name === 'nightly') channel = 'nightly'
+  else if (release.release_name === 'beta') channel = 'beta'
+  else channel = 'upcoming'
+} else if (isLatestStable) {
+  channel = 'stable'
+}
+
+const badge = channel ? getChannelBadgeStyle(channel) : null
+
+const installCommand =
+  channel === 'beta'
+    ? 'rustup toolchain install beta'
+    : channel === 'nightly'
+      ? 'rustup toolchain install nightly'
+      : `rustup toolchain install ${release.version}`
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'All Versions', item: `${Astro.site}versions/` },
-    { '@type': 'ListItem', position: 2, name: `Rust ${release.version}`, item: `${Astro.site}v/${release.version}/` }
-  ]
+    { '@type': 'ListItem', position: 2, name: `Rust ${release.version}`, item: `${Astro.site}v/${release.version}/` },
+  ],
 }
 
 const articleSchema = {
@@ -56,12 +67,12 @@ const articleSchema = {
   headline: `Rust ${release.version} Release`,
   datePublished: release.date,
   description: `Rust ${release.version} release details, changelog, and more.`,
-  about: { '@type': 'SoftwareApplication', name: `Rust ${release.version}`, applicationCategory: 'DeveloperApplication' }
+  about: { '@type': 'SoftwareApplication', name: `Rust ${release.version}`, applicationCategory: 'DeveloperApplication' },
 }
 
 const siteDescription = release.is_unreleased
-  ? `Rust ${release.version} (${release.release_name || 'unreleased'}) — expected on ${new Date(release.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}. Track upcoming Rust release milestones and changelog.`
-  : `Rust ${release.version} release — released on ${new Date(release.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}. Browse the changelog, merged issues, and release details.`
+  ? `Rust ${release.version} (${release.release_name || 'unreleased'}) — expected on ${formatReleaseDate(release.date, 'long')}. Track upcoming Rust release milestones and changelog.`
+  : `Rust ${release.version} release — released on ${formatReleaseDate(release.date, 'long')}. Browse the changelog, merged issues, and release details.`
 
 const pageType = release.is_unreleased ? 'website' : 'article'
 ---
@@ -73,60 +84,185 @@ const pageType = release.is_unreleased ? 'website' : 'article'
   publishedTime={release.date}
   schema={release.is_unreleased ? breadcrumbSchema : articleSchema}
 >
-  <div class='mx-auto max-w-4xl px-4 py-12'>
-    <a href='/' class='text-muted-foreground hover:text-primary text-sm mb-6 inline-block'>&larr; Back to all releases</a>
+  <div class='mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 md:py-12'>
+    <div class='mb-6 flex flex-wrap items-center justify-between gap-3'>
+      <nav aria-label='Breadcrumb' class='flex items-center gap-2 text-sm text-muted-foreground'>
+        <a href='/versions' class='transition-colors hover:text-foreground'>Versions</a>
+        <span class='text-border' aria-hidden='true'>/</span>
+        <span class='font-mono font-medium text-foreground'>{release.version}</span>
+      </nav>
 
-    <div class='flex items-center gap-3 mb-2'>
-      <h1 class='text-3xl font-bold'>Rust {release.version}{release.release_name ? ` (${release.release_name})` : ''}</h1>
-      {release.is_unreleased && release.release_name === 'nightly' && (
-        <Badge variant='outline' class='bg-purple-600/10 text-purple-600 dark:bg-purple-400/10 dark:text-purple-400 border-purple-600/20 dark:border-purple-400/20'>Nightly</Badge>
-      )}
-      {release.is_unreleased && release.release_name === 'beta' && (
-        <Badge variant='outline' class='bg-amber-600/10 text-amber-600 dark:bg-amber-400/10 dark:text-amber-400 border-amber-600/20 dark:border-amber-400/20'>Beta</Badge>
-      )}
-      {release.is_unreleased && release.release_name !== 'nightly' && release.release_name !== 'beta' && (
-        <Badge variant='destructive'>Unreleased</Badge>
-      )}
+      <div class='flex items-center gap-2 font-mono text-xs'>
+        {prevVersion && (
+          <a
+            href={`/v/${prevVersion}`}
+            class='rounded-md border border-border/80 bg-card px-2.5 py-1 text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground'
+          >
+            &larr; {prevVersion}
+          </a>
+        )}
+        {nextVersion && (
+          <a
+            href={`/v/${nextVersion}`}
+            class='rounded-md border border-border/80 bg-card px-2.5 py-1 text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground'
+          >
+            {nextVersion} &rarr;
+          </a>
+        )}
+      </div>
     </div>
 
-    <p class='text-muted-foreground mb-8'>
-      {release.is_unreleased ? 'Expected on' : 'Released on'} {new Date(release.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-      {false && release.url && (
-        <> &middot; <a href={release.url} target='_blank' rel='noopener noreferrer' class='underline hover:text-primary'>Official blog post</a></>
-      )}
-    </p>
+    <section class='mb-8 rounded-xl border border-border/80 bg-card p-5 shadow-2xs sm:p-6'>
+      <div class='flex flex-wrap items-center gap-3'>
+        <h1 class='text-2xl font-semibold tracking-tight text-foreground sm:text-3xl'>
+          Rust <span class='font-mono tabular-nums'>{release.version}</span>
+        </h1>
+        {badge && (
+          <Badge variant='outline' className={badge.className}>
+            {badge.label}
+          </Badge>
+        )}
+      </div>
+
+      <div class='mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground'>
+        <span>
+          {release.is_unreleased ? 'Expected on' : 'Released on'}{' '}
+          <span class='font-mono text-xs tabular-nums text-foreground/85'>
+            {formatReleaseDate(release.date, 'long')}
+          </span>
+        </span>
+        {release.branch_date && (
+          <>
+            <span class='text-border' aria-hidden='true'>&middot;</span>
+            <span>
+              Branched{' '}
+              <span class='font-mono text-xs tabular-nums text-foreground/85'>
+                {formatReleaseDate(release.branch_date)}
+              </span>
+            </span>
+          </>
+        )}
+        {totalChanges > 0 && (
+          <>
+            <span class='text-border' aria-hidden='true'>&middot;</span>
+            <span class='font-mono text-xs tabular-nums'>
+              {totalChanges} {totalChanges === 1 ? 'change' : 'changes'}
+            </span>
+          </>
+        )}
+        {release.issues && release.issues.length > 0 && (
+          <>
+            <span class='text-border' aria-hidden='true'>&middot;</span>
+            <span class='font-mono text-xs tabular-nums'>
+              {release.issues.length} merged PRs
+            </span>
+          </>
+        )}
+        {false && release.url && (
+          <>
+            <span class='text-border' aria-hidden='true'>&middot;</span>
+            <a href={release.url} target='_blank' rel='noopener noreferrer' class='underline hover:text-rust'>
+              Official blog post
+            </a>
+          </>
+        )}
+      </div>
+
+      <div class='mt-4 border-t border-border/60 pt-4'>
+        <CopyCommand command={installCommand} label='Install' client:load />
+      </div>
+    </section>
 
     {release.issues && release.issues.length > 0 && (
-      <div class='mb-8'>
-        <h2 class='text-xl font-semibold mb-4'>Merged Issues</h2>
-        <ul class='space-y-2'>
-          {release.issues.map((issue: any) => {
-            const issueTitle = convertInlineMarkdown(issue.title)
-            return (
-              <li key={issue.number}>
-                <a href={issue.html_url} target='_blank' rel='noopener noreferrer' class='hover:underline' set:html={issueTitle}></a>
-                <span class='text-muted-foreground text-sm'> (#{issue.number}, {issue.days_ago}d ago)</span>
-              </li>
-            )
-          })}
+      <section class='mb-8'>
+        <div class='mb-3 flex items-baseline justify-between gap-2'>
+          <h2 class='text-lg font-semibold tracking-tight text-foreground'>Merged PRs</h2>
+          <span class='font-mono text-xs tabular-nums text-muted-foreground'>
+            {release.issues.length} total
+          </span>
+        </div>
+        <ul class='divide-y divide-border/60 overflow-hidden rounded-xl border border-border/80 bg-card shadow-2xs'>
+          {release.issues.map(issue => (
+            <li class='flex items-start justify-between gap-4 px-4 py-3 text-sm transition-colors hover:bg-muted/40'>
+              <a
+                href={issue.html_url}
+                target='_blank'
+                rel='noopener noreferrer'
+                class='min-w-0 text-foreground transition-colors hover:text-rust'
+                set:html={convertInlineMarkdown(issue.title)}
+              ></a>
+              <span class='shrink-0 font-mono text-xs tabular-nums text-muted-foreground'>
+                #{issue.number} &middot; {issue.days_ago > 0 ? `${issue.days_ago}d ago` : 'today'}
+              </span>
+            </li>
+          ))}
         </ul>
-      </div>
+      </section>
     )}
 
     {categorized.length > 0 && (
-      <div class='mb-8'>
-        <h2 class='text-xl font-semibold mb-4'>What's Changed</h2>
-        <BadgeAccordion data={categorized} client:load />
-      </div>
+      <section class='mb-8'>
+        <h2 class='mb-3 text-lg font-semibold tracking-tight text-foreground'>What&apos;s Changed</h2>
+        <div class='rounded-xl border border-border/80 bg-card p-4 shadow-2xs sm:p-5'>
+          <BadgeAccordion data={categorized} client:load />
+        </div>
+      </section>
     )}
 
     {release.changelog_md && (
-      <details class='prose max-w-none border rounded-lg p-4'>
-        <summary class='cursor-pointer font-medium text-lg'>Full Changelog</summary>
-        <div class='mt-4'>
-          <Fragment set:html={renderChangelogHtml(release.changelog_md)} />
+      <section class='mb-8'>
+        <details class='group rounded-xl border border-border/80 bg-card shadow-2xs'>
+          <summary class='flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted/40 sm:px-5 [&::-webkit-details-marker]:hidden'>
+            <span>Full Release Notes (RELEASES.md)</span>
+            <svg
+              class='size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180'
+              viewBox='0 0 24 24'
+              fill='none'
+              stroke='currentColor'
+              stroke-width='2'
+              stroke-linecap='round'
+              stroke-linejoin='round'
+              aria-hidden='true'
+            >
+              <path d='m6 9 6 6 6-6' />
+            </svg>
+          </summary>
+          <div class='prose border-t border-border/70 px-4 py-5 sm:px-6'>
+            <Fragment set:html={renderChangelogHtml(release.changelog_md)} />
+          </div>
+        </details>
+      </section>
+    )}
+
+    {(prevVersion || nextVersion) && (
+      <nav aria-label='Release navigation' class='mt-10 grid gap-3 border-t border-border/70 pt-6 sm:grid-cols-2'>
+        <div>
+          {prevVersion && (
+            <a
+              href={`/v/${prevVersion}`}
+              class='group flex flex-col rounded-xl border border-border/80 bg-card p-4 transition-colors hover:border-foreground/25'
+            >
+              <span class='text-xs text-muted-foreground'>&larr; Previous release</span>
+              <span class='mt-1 font-mono text-sm font-semibold text-foreground transition-colors group-hover:text-rust'>
+                Rust {prevVersion}
+              </span>
+            </a>
+          )}
         </div>
-      </details>
+        <div>
+          {nextVersion && (
+            <a
+              href={`/v/${nextVersion}`}
+              class='group flex flex-col items-end rounded-xl border border-border/80 bg-card p-4 text-right transition-colors hover:border-foreground/25'
+            >
+              <span class='text-xs text-muted-foreground'>Next release &rarr;</span>
+              <span class='mt-1 font-mono text-sm font-semibold text-foreground transition-colors group-hover:text-rust'>
+                Rust {nextVersion}
+              </span>
+            </a>
+          )}
+        </div>
+      </nav>
     )}
   </div>
 </Layout>

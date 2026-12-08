@@ -1,32 +1,36 @@
-import { ArrowRightIcon, GithubIcon } from 'lucide-react'
+import { ArrowRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import { GithubMark } from '@/components/ui/github-mark'
+import { GITHUB_URL } from '@/consts'
 
 const CTASection = () => {
   return (
-    <section className='bg-primary py-8 sm:py-10 lg:py-16'>
-      <div className='mx-auto max-w-5xl px-4 sm:px-6 lg:px-8'>
-        <Card className='bg-primary rounded-none border-0 shadow-none'>
-          <CardContent className='flex justify-between gap-6 max-lg:flex-col md:px-8 lg:items-center'>
-            <div className='space-y-4'>
-              <h2 className='text-primary-foreground text-2xl font-semibold md:text-3xl lg:text-4xl'>
-                Contribute on GitHub
-              </h2>
-              <p className='text-muted-foreground text-lg md:text-xl'>
-                version.rs is open source. Check the repo to see how data is fetched and the site is built.
-              </p>
-            </div>
-            <div>
-              <Button size='lg' variant='secondary' className='shrink-0 rounded-lg text-base has-[>svg]:px-6' asChild>
-                <a href='https://github.com/version-rs/version-rs' className='inline-flex items-center gap-2'>
-                  <GithubIcon className='size-5' />
-                  View on GitHub
-                  <ArrowRightIcon className='size-5' />
-                </a>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+    <section className='border-t border-border/60 py-12 md:py-16'>
+      <div className='mx-auto max-w-4xl px-4 sm:px-6 lg:px-8'>
+        <div className='flex flex-col justify-between gap-6 rounded-xl border border-border/80 border-t-2 border-t-rust/60 bg-card p-6 shadow-2xs sm:p-8 lg:flex-row lg:items-center'>
+          <div className='space-y-2'>
+            <h2 className='text-xl font-semibold tracking-tight text-foreground sm:text-2xl'>
+              Open Source on GitHub
+            </h2>
+            <p className='max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base'>
+              Explore how release metadata is parsed in Rust, report an issue, or contribute improvements to the site.
+            </p>
+          </div>
+          <div className='shrink-0'>
+            <Button variant='outline' size='lg' className='group rounded-lg border-border/90 hover:border-foreground/25' asChild>
+              <a
+                href={GITHUB_URL}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='inline-flex items-center gap-2'
+              >
+                <GithubMark className='size-4' />
+                <span>View on GitHub</span>
+                <ArrowRightIcon className='size-4 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-foreground' />
+              </a>
+            </Button>
+          </div>
+        </div>
       </div>
     </section>
   )

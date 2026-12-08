@@ -20,9 +20,15 @@ function ThemeToggle() {
   }, [theme])
 
   return (
-    <Button variant='outline' size='icon' className='relative' onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
-      <MoonStarIcon className='size-4 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90' />
-      <SunIcon className='absolute size-4 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0' />
+    <Button
+      variant='ghost'
+      size='icon'
+      className='relative size-8 cursor-pointer text-muted-foreground hover:text-foreground'
+      onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+      aria-label='Toggle theme'
+    >
+      <MoonStarIcon className='size-4 scale-100 rotate-0 transition-transform duration-200 dark:scale-0 dark:-rotate-90' />
+      <SunIcon className='absolute size-4 scale-0 rotate-90 transition-transform duration-200 dark:scale-100 dark:rotate-0' />
       <span className='sr-only'>Toggle theme</span>
     </Button>
   )

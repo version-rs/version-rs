@@ -28,13 +28,13 @@ const CATEGORY_MAP: Record<string, CategorizedChange['type']> = {
   fixed: 'fixes',
   fixes: 'fixes',
   'bug fixes': 'fixes',
-  'bugfixes': 'fixes',
+  bugfixes: 'fixes',
   'bug fix': 'fixes',
   'regression fixes': 'fixes',
 
   // Breaking / Compatibility
   'breaking changes': 'breaking',
-  'breaking': 'breaking',
+  breaking: 'breaking',
   'compatibility notes': 'breaking',
 
   // Other
@@ -159,47 +159,138 @@ function extractListItems(text: string): string[] {
   return items
 }
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+}
+
 /** Convert inline markdown (bold, code, links) to HTML */
 export function convertInlineMarkdown(text: string): string {
-  return text
+  const codeTokens: string[] = []
+  let out = text.replace(/`([^`]+)`/g, (_m, code) => {
+    const idx = codeTokens.length
+    codeTokens.push(
+      `<code class="rounded border border-border/70 bg-muted/75 px-1.5 py-0.5 font-mono text-[0.84em] text-foreground">${escapeHtml(code)}</code>`
+    )
+    return `@@CODE_${idx}@@`
+  })
+
+  out = out
+    .replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>')
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em>$1</em>')
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="underline hover:text-primary">$1</a>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(
+      /\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\(([^)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-foreground underline decoration-border underline-offset-3 transition-colors hover:text-rust hover:decoration-rust">$1</a>'
+    )
+
+  return out.replace(/@@CODE_(\d+)@@/g, (_m, idx) => codeTokens[Number(idx)] ?? '')
 }
 
 /**
  * Render full markdown to HTML for the full changelog view.
+ * Handles fenced code blocks, setext & ATX headings, bullet lists, and inline markdown.
  */
 export function renderChangelogHtml(md: string): string {
   if (!md) return '<p>No changelog available.</p>'
 
-  let html = md
-    .replace(/^#### (.*$)/gm, '<h4>$1</h4>')
-    .replace(/^### (.*$)/gm, '<h3>$1</h3>')
-    .replace(/^## (.*$)/gm, '<h2>$1</h2>')
-    .replace(/^# (.*$)/gm, '<h1>$1</h1>')
-    .replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>')
-    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em>$1</em>')
-    .replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
-    .replace(/\n{3,}/g, '\n\n')
+  // Extract fenced code blocks first so their contents aren't parsed as markdown
+  const codeBlocks: string[] = []
+  const cleaned = md
+    .replace(/```(\w*)\r?\n([\s\S]*?)```/g, (_m, _lang, code) => {
+      const idx = codeBlocks.length
+      codeBlocks.push(`<pre><code>${escapeHtml(code.replace(/\n$/, ''))}</code></pre>`)
+      return `\n@@CODEBLOCK_${idx}@@\n`
+    })
+    .replace(/<a\s+id=["'][^"']*["']\s*><\/a>/gi, '')
+    .replace(/<a\s+name=["'][^"']*["']\s*><\/a>/gi, '')
 
-  html = html.replace(/((?:<li>.*\n?)+)/g, '<ul>$1</ul>')
+  const lines = cleaned.replace(/\r\n/g, '\n').split('\n')
+  const htmlParts: string[] = []
+  let inList = false
 
-  const lines = html.split('\n')
-  let result = ''
-  for (const line of lines) {
-    const trimmed = line.trim()
-    if (trimmed === '') continue
-    if (trimmed.startsWith('<')) {
-      result += trimmed + '\n'
-    } else {
-      result += '<p>' + trimmed + '</p>\n'
+  const closeList = () => {
+    if (inList) {
+      htmlParts.push('</ul>')
+      inList = false
     }
   }
 
-  return result
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i]
+    const trimmed = raw.trim()
+
+    if (trimmed === '') {
+      closeList()
+      continue
+    }
+
+    const codeBlockMatch = trimmed.match(/^@@CODEBLOCK_(\d+)@@$/)
+    if (codeBlockMatch) {
+      closeList()
+      htmlParts.push(codeBlocks[Number(codeBlockMatch[1])] ?? '')
+      continue
+    }
+
+    // Setext headings (Heading\n=== or Heading\n---)
+    if (i + 1 < lines.length) {
+      const nextTrimmed = lines[i + 1].trim()
+      if (/^={3,}$/.test(nextTrimmed)) {
+        closeList()
+        htmlParts.push(`<h1>${convertInlineMarkdown(trimmed)}</h1>`)
+        i++
+        continue
+      }
+      if (/^-{3,}$/.test(nextTrimmed) && !/^[-*]\s+/.test(trimmed)) {
+        closeList()
+        htmlParts.push(`<h2>${convertInlineMarkdown(trimmed)}</h2>`)
+        i++
+        continue
+      }
+    }
+
+    // ATX headings
+    const atxMatch = trimmed.match(/^(#{1,4})\s+(.+)$/)
+    if (atxMatch) {
+      closeList()
+      const level = atxMatch[1].length
+      htmlParts.push(`<h${level}>${convertInlineMarkdown(atxMatch[2].trim())}</h${level}>`)
+      continue
+    }
+
+    // Horizontal rule
+    if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
+      closeList()
+      htmlParts.push('<hr />')
+      continue
+    }
+
+    // Bullet list items
+    const bulletMatch = trimmed.match(/^[-*]\s+(.+)$/)
+    if (bulletMatch) {
+      if (!inList) {
+        htmlParts.push('<ul>')
+        inList = true
+      }
+      htmlParts.push(`<li>${convertInlineMarkdown(bulletMatch[1].trim())}</li>`)
+      continue
+    }
+
+    // Blockquote
+    const quoteMatch = trimmed.match(/^>\s*(.+)$/)
+    if (quoteMatch) {
+      closeList()
+      htmlParts.push(`<blockquote><p>${convertInlineMarkdown(quoteMatch[1].trim())}</p></blockquote>`)
+      continue
+    }
+
+    // Regular paragraph line
+    closeList()
+    htmlParts.push(`<p>${convertInlineMarkdown(trimmed)}</p>`)
+  }
+
+  closeList()
+  return htmlParts.join('\n')
 }

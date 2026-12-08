@@ -14,42 +14,42 @@ type BadgeAccordionProps = {
 const BADGE_CONFIG: Record<CategorizedChange['type'], { className: string; label: string }> = {
   language: {
     className:
-      'border-none h-6 rounded-sm bg-purple-600/10 text-purple-600 dark:bg-purple-400/10 dark:text-purple-400 transition-all duration-200 hover:scale-105 hover:brightness-125',
+      'rounded-md border border-purple-600/20 bg-purple-600/10 text-purple-700 dark:border-purple-400/20 dark:bg-purple-400/10 dark:text-purple-400',
     label: 'Language',
   },
   compiler: {
     className:
-      'border-none h-6 rounded-sm bg-blue-600/10 text-blue-600 dark:bg-blue-400/10 dark:text-blue-400 transition-all duration-200 hover:scale-105 hover:brightness-125',
+      'rounded-md border border-blue-600/20 bg-blue-600/10 text-blue-700 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-400',
     label: 'Compiler',
   },
   libraries: {
     className:
-      'border-none h-6 rounded-sm bg-teal-600/10 text-teal-600 dark:bg-teal-400/10 dark:text-teal-400 transition-all duration-200 hover:scale-105 hover:brightness-125',
+      'rounded-md border border-teal-600/20 bg-teal-600/10 text-teal-700 dark:border-teal-400/20 dark:bg-teal-400/10 dark:text-teal-400',
     label: 'Libraries',
   },
   cargo: {
     className:
-      'border-none h-6 rounded-sm bg-orange-600/10 text-orange-600 dark:bg-orange-400/10 dark:text-orange-400 transition-all duration-200 hover:scale-105 hover:brightness-125',
+      'rounded-md border border-orange-600/20 bg-orange-600/10 text-orange-700 dark:border-orange-400/20 dark:bg-orange-400/10 dark:text-orange-400',
     label: 'Cargo',
   },
   performance: {
     className:
-      'border-none h-6 rounded-sm bg-green-600/10 text-green-600 dark:bg-green-400/10 dark:text-green-400 transition-all duration-200 hover:scale-105 hover:brightness-125',
+      'rounded-md border border-emerald-600/20 bg-emerald-600/10 text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-400',
     label: 'Performance',
   },
   fixes: {
     className:
-      'border-none h-6 rounded-sm bg-amber-600/10 text-amber-600 dark:bg-amber-400/10 dark:text-amber-400 transition-all duration-200 hover:scale-105 hover:brightness-125',
+      'rounded-md border border-amber-600/20 bg-amber-600/10 text-amber-700 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-400',
     label: 'Fixes',
   },
   breaking: {
     className:
-      'border-none h-6 rounded-sm bg-red-600/10 text-red-600 dark:bg-red-400/10 dark:text-red-400 transition-all duration-200 hover:scale-105 hover:brightness-125',
+      'rounded-md border border-red-600/20 bg-red-600/10 text-red-700 dark:border-red-400/20 dark:bg-red-400/10 dark:text-red-400',
     label: 'Breaking',
   },
   other: {
     className:
-      'border-none h-6 rounded-sm bg-neutral-600/10 text-neutral-600 dark:bg-neutral-400/10 dark:text-neutral-400 transition-all duration-200 hover:scale-105 hover:brightness-125',
+      'rounded-md border border-border bg-muted/70 text-muted-foreground',
     label: 'Other',
   },
 }
@@ -58,40 +58,53 @@ const allValues = (data: CategorizedChange[]) => data.map((_, i) => `item-${i}`)
 
 const BadgeAccordion = ({ data }: BadgeAccordionProps) => {
   const [value, setValue] = useState<string[]>(() => allValues(data))
-  const [accordionKey, setAccordionKey] = useState(0)
 
   if (!data || data.length === 0) return null
 
-  const allOpen = data.every((_, i) => value?.includes(`item-${i}`))
+  const totalItems = data.reduce((sum, group) => sum + group.items.length, 0)
+  const allOpen = data.every((_, i) => value.includes(`item-${i}`))
 
   const handleToggleAll = () => {
-    const newValue = allOpen ? [] : allValues(data)
-    setValue(newValue)
-    setAccordionKey((k) => k + 1)
+    setValue(allOpen ? [] : allValues(data))
   }
 
   return (
-    <div className='w-full min-w-[320px]'>
-      <div className='flex justify-end mb-1'>
+    <div className='w-full min-w-0'>
+      <div className='mb-1 flex items-center justify-between gap-2'>
+        <span className='text-xs text-muted-foreground'>
+          <span className='font-mono tabular-nums'>{totalItems}</span>{' '}
+          {totalItems === 1 ? 'change' : 'changes'} in{' '}
+          <span className='font-mono tabular-nums'>{data.length}</span>{' '}
+          {data.length === 1 ? 'category' : 'categories'}
+        </span>
         <button
+          type='button'
           onClick={handleToggleAll}
-          className='px-3 py-2 -mr-3 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer'
+          className='cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground'
         >
           {allOpen ? 'Collapse all' : 'Expand all'}
         </button>
       </div>
-      <Accordion key={accordionKey} type='multiple' value={value} onValueChange={setValue} className='-mt-4 mb-0 w-full'>
+
+      <Accordion type='multiple' value={value} onValueChange={setValue} className='w-full'>
         {data.map((item, index) => {
           const badgeProps = BADGE_CONFIG[item.type]
           if (item.items.length === 0) return null
 
           return (
-            <AccordionItem key={index} value={`item-${index}`}>
-              <AccordionTrigger className='hover:no-underline [&>svg]:size-6'>
-                <Badge className={badgeProps.className}>{badgeProps.label}</Badge>
+            <AccordionItem key={item.type} value={`item-${index}`}>
+              <AccordionTrigger className='-mx-2 rounded-md px-2 py-3 hover:bg-muted/40 hover:no-underline'>
+                <div className='flex items-center gap-2.5'>
+                  <Badge variant='outline' className={badgeProps.className}>
+                    {badgeProps.label}
+                  </Badge>
+                  <span className='font-mono text-xs tabular-nums text-muted-foreground'>
+                    {item.items.length}
+                  </span>
+                </div>
               </AccordionTrigger>
-              <AccordionContent className='text-muted-foreground'>
-                <ul className='text-muted-foreground list-inside list-disc space-y-2 text-sm'>
+              <AccordionContent>
+                <ul className='list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground marker:text-muted-foreground/50'>
                   {item.items.map((listItem, listIndex) => (
                     <li key={listIndex} dangerouslySetInnerHTML={{ __html: listItem }} />
                   ))}

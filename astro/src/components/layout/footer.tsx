@@ -1,30 +1,55 @@
-import { GithubIcon } from 'lucide-react'
 import Logo from '@/components/logo'
+import { GithubMark } from '@/components/ui/github-mark'
+import { GITHUB_URL } from '@/consts'
+
+const footerLinks = [
+  { title: 'Home', href: '/' },
+  { title: 'Stabilizations', href: '/stabilizations' },
+  { title: 'Upcoming', href: '/upcoming' },
+  { title: 'Versions', href: '/versions' },
+  { title: 'RSS', href: '/rss.xml' },
+]
 
 const Footer = () => {
   return (
-    <footer>
-      <div className='via-primary/20 mx-auto h-px w-4/5 bg-gradient-to-r from-transparent to-transparent'></div>
-      <div className='mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 max-md:flex-col sm:px-8 sm:py-6 md:gap-6 md:py-8'>
-        <a href='/'>
-          <Logo className='gap-3' />
-        </a>
-        <div className='flex items-center gap-5 whitespace-nowrap lg:gap-12'>
-          <a href='/' className='text-muted-foreground hover:text-primary text-base! font-medium'>Home</a>
-          <a href='/stabilizations' className='text-muted-foreground hover:text-primary text-base! font-medium'>Stabilizations</a>
-          <a href='/upcoming' className='text-muted-foreground hover:text-primary text-base! font-medium'>Upcoming</a>
-          <a href='/versions' className='text-muted-foreground hover:text-primary text-base! font-medium'>Versions</a>
+    <footer className='border-t border-border/70 bg-background'>
+      <div className='mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8'>
+        <div className='flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center'>
+          <div className='space-y-1'>
+            <a href='/' className='inline-block'>
+              <Logo />
+            </a>
+            <p className='text-xs text-muted-foreground'>
+              Rust compiler releases, changelogs, and stabilization tracking.
+            </p>
+          </div>
+
+          <div className='flex flex-wrap items-center gap-x-5 gap-y-2 text-sm'>
+            {footerLinks.map(link => (
+              <a
+                key={link.href}
+                href={link.href}
+                className='text-muted-foreground transition-colors hover:text-foreground'
+              >
+                {link.title}
+              </a>
+            ))}
+            <a
+              href={GITHUB_URL}
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label='GitHub repository'
+              className='text-muted-foreground transition-colors hover:text-foreground'
+            >
+              <GithubMark className='size-4' />
+            </a>
+          </div>
         </div>
-        <div className='flex items-center gap-4'>
-          <a href='https://github.com/version-rs/version-rs' target='_blank'>
-            <GithubIcon className='size-5' />
-          </a>
+
+        <div className='mt-6 border-t border-border/50 pt-5 flex flex-col gap-1 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between'>
+          <p>&copy; {new Date().getFullYear()} version.rs &middot; MIT License</p>
+          <p>Release notes sourced from rust-lang/rust</p>
         </div>
-      </div>
-      <div className='mx-auto flex max-w-7xl justify-center px-4 py-8 sm:px-6'>
-        <p className='text-center font-medium text-balance'>
-          &copy;{new Date().getFullYear()} <a href='/' className='hover:underline'>version.rs</a>
-        </p>
       </div>
     </footer>
   )

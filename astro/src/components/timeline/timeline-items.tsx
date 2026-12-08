@@ -1,32 +1,44 @@
 import type { ReactNode } from 'react'
-import { Badge } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
 
 type TimelineItemProps = {
   date: string
   version: string
+  dotClassName?: string
+  channelLabel?: string
   children: ReactNode
 }
 
-const TimelineItem = ({ date, version, children }: TimelineItemProps) => {
+const TimelineItem = ({
+  date,
+  version,
+  dotClassName = 'bg-muted-foreground/45',
+  channelLabel,
+  children,
+}: TimelineItemProps) => {
   return (
-    <div id={version} className='relative flex scroll-mt-18 justify-end gap-2'>
-      <div className='sticky top-19 flex w-36 flex-col items-end gap-2 self-start pb-4 max-md:hidden'>
-        <Badge className='flex size-6 w-auto justify-end rounded-sm text-sm font-medium transition-all duration-200 hover:scale-105 hover:brightness-125'>{version}</Badge>
-        <div className='text-muted-foreground text-right text-sm font-medium'>{date}</div>
+    <div id={version} className='relative flex w-full scroll-mt-20 gap-3 sm:gap-5'>
+      <div className='sticky top-20 hidden w-28 shrink-0 flex-col items-end gap-1 self-start pt-1 text-right md:flex'>
+        <span className='font-mono text-xs font-medium tabular-nums text-muted-foreground'>
+          {date}
+        </span>
+        {channelLabel && (
+          <span className='text-[11px] font-medium text-muted-foreground/80'>
+            {channelLabel}
+          </span>
+        )}
       </div>
-      <div className='flex flex-col items-center gap-2'>
-        <div className='sticky top-19 flex size-6 items-center justify-center'>
-          <span className='bg-primary/20 flex size-4.5 shrink-0 items-center justify-center rounded-full'>
-            <span className='bg-primary size-3 rounded-full' />
+
+      <div className='flex shrink-0 flex-col items-center'>
+        <div className='sticky top-20 flex h-7 items-center justify-center bg-background'>
+          <span className='flex size-4 items-center justify-center rounded-full border border-border bg-card'>
+            <span className={cn('size-2 rounded-full', dotClassName)} />
           </span>
         </div>
-        <span className='w-px flex-1 border' />
+        <span className='w-px flex-1 bg-border/80' />
       </div>
-      <div className='flex flex-1 flex-col gap-4 ps-3 pb-11 md:ps-6 lg:ps-9'>
-        <div className='flex flex-col gap-2 md:hidden'>
-          <Badge className='flex rounded-sm font-medium transition-all duration-200 hover:scale-105 hover:brightness-125'>{version}</Badge>
-          <div className='font-medium'>{date}</div>
-        </div>
+
+      <div className='min-w-0 flex-1 pb-8'>
         {children}
       </div>
     </div>

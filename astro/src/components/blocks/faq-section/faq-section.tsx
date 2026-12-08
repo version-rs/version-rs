@@ -3,38 +3,53 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 const faqItems = [
   {
     question: 'How often is version.rs updated?',
-    answer: "Data is updated by a GitHub Action. As long as GitHub stays up, it's scheduled every hour."
+    answer:
+      "Data is updated by a GitHub Action scheduled to run hourly, refreshing whenever new Rust releases or stabilization PRs land.",
   },
   {
     question: 'Where does the data come from?',
-    answer: "Release data comes from the official rust-lang/rust repository's RELEASES.md file. Milestone and stabilization PR data comes from the GitHub API. All data is fetched by a Rust CLI tool that runs locally."
+    answer:
+      "Release notes come from the official rust-lang/rust repository's RELEASES.md file, while upcoming milestone and stabilization PR data comes from the GitHub API via a local Rust CLI.",
   },
   {
     question: 'What is the release cycle for Rust?',
-    answer: 'Rust follows a 6-week release cycle. A new stable version is released every 6 weeks, with beta and nightly versions tracking ahead. The exact dates are calculated from Rust\'s first stable release on December 10, 2015.'
+    answer:
+      "Rust follows a 6-week release train. A new stable version ships every 6 weeks, with beta and nightly channels tracking the next two upcoming releases. Dates are anchored to Rust 1.5.0 on December 10, 2015.",
   },
   {
     question: 'Is this project open source?',
-    answer: 'Yes! version.rs is open source under the MIT license. You can find the source code on GitHub.'
-  }
+    answer:
+      'Yes — version.rs is open source under the MIT license. Both the Rust data pipeline and the Astro frontend live in the GitHub repository.',
+  },
 ]
 
 const FAQ = () => {
   return (
-    <section className='py-8 sm:py-10 lg:py-16'>
-      <div className='mx-auto max-w-5xl px-4 sm:px-6 lg:px-8'>
-        <div className='mb-12 space-y-4 text-center sm:mb-16 lg:mb-24'>
-          <h2 className='text-2xl font-semibold md:text-3xl lg:text-4xl'>Need Help? We&apos;ve Got Answers</h2>
-          <p className='text-muted-foreground text-xl'>Explore our most commonly asked questions.</p>
+    <section className='border-t border-border/60 py-12 md:py-16'>
+      <div className='mx-auto max-w-3xl px-4 sm:px-6 lg:px-8'>
+        <div className='mb-8 text-center'>
+          <h2 className='text-2xl font-semibold tracking-tight text-foreground sm:text-3xl'>
+            Frequently Asked Questions
+          </h2>
+          <p className='mt-2 text-sm text-muted-foreground sm:text-base'>
+            How release data and stabilization tracking work.
+          </p>
         </div>
-        <Accordion type='single' collapsible className='w-full' defaultValue='item-1'>
-          {faqItems.map((item, index) => (
-            <AccordionItem key={index} value={`item-${index + 1}`}>
-              <AccordionTrigger className='text-lg'>{item.question}</AccordionTrigger>
-              <AccordionContent className='text-muted-foreground'>{item.answer}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+
+        <div className='rounded-xl border border-border/80 bg-card px-5 shadow-2xs'>
+          <Accordion type='single' collapsible className='w-full' defaultValue='item-1'>
+            {faqItems.map((item, index) => (
+              <AccordionItem key={index} value={`item-${index + 1}`}>
+                <AccordionTrigger className='text-base font-medium text-foreground hover:text-rust'>
+                  {item.question}
+                </AccordionTrigger>
+                <AccordionContent className='text-sm leading-relaxed text-muted-foreground'>
+                  {item.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
       </div>
     </section>
   )
