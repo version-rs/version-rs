@@ -1521,6 +1521,12 @@
           "days_ago": 3
         },
         {
+          "title": "stabilize `-Znext-solver=globally`",
+          "number": 164209,
+          "html_url": "https://github.com/rust-lang/rust/pull/164209",
+          "days_ago": 6
+        },
+        {
           "title": "Retry linking without `--no-rosegment` if unsupported",
           "number": 166973,
           "html_url": "https://github.com/rust-lang/rust/pull/166973",
@@ -1587,7 +1593,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 15
+      "days_old": 16
     },
     {
       "title": "Stabilize the order of query result encoding by sorting query results during encoding",
@@ -1645,7 +1651,7 @@
           "description": "Area: Our favorite opsem complication"
         }
       ],
-      "days_old": 21
+      "days_old": 22
     },
     {
       "title": "Stabilize `Vec::repeat{_in}`",
@@ -1678,7 +1684,7 @@
           "description": "Area: `[T]` and `Vec<T>`"
         }
       ],
-      "days_old": 22
+      "days_old": 23
     },
     {
       "title": "Stabilize stack-protector (try 2)",
@@ -1715,7 +1721,7 @@
           "description": "Project group: Exploit mitigations"
         }
       ],
-      "days_old": 30
+      "days_old": 31
     },
     {
       "title": "Stabilize `core::time::Duration::as_millis_f{32,64}`",
@@ -1761,7 +1767,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 37
+      "days_old": 38
     },
     {
       "title": "stabilize unchecked_disjoint_bitor",
@@ -1819,7 +1825,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 68
+      "days_old": 69
     },
     {
       "title": "Stabilize `iter_advance_by`",
@@ -1848,7 +1854,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 75
+      "days_old": 76
     },
     {
       "title": "Stabilize `std::os::unix::process::CommandExt::chroot` (`process_chroot`)",
@@ -1881,7 +1887,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 80
+      "days_old": 81
     },
     {
       "title": "Stabilize `core::io::{Error(Kind), IoSlice(Mut), Result}`",
@@ -1960,7 +1966,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 159
+      "days_old": 160
     },
     {
       "title": "Stabilize `Rng` and `SystemRng`",
@@ -1989,7 +1995,7 @@
           "description": "Area: random data generation support"
         }
       ],
-      "days_old": 193
+      "days_old": 194
     },
     {
       "title": "Stabilize `tcp_deferaccept`",
@@ -2007,31 +2013,6 @@
         }
       ],
       "days_old": 249
-    },
-    {
-      "title": "Stabilize `#![rustfmt::skip]`, and other inner tool attributes",
-      "number": 154770,
-      "url": "https://github.com/rust-lang/rust/pull/154770",
-      "updated_at": "2026-04-03T17:47:56+00:00",
-      "labels": [
-        {
-          "name": "T-compiler",
-          "description": "Relevant to the compiler team, which will review and decide on the PR/issue."
-        },
-        {
-          "name": "S-waiting-on-author",
-          "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
-        },
-        {
-          "name": "P-lang-drag-1",
-          "description": "Lang team prioritization drag level 1. https://rust-lang.zulipchat.com/#narrow/channel/410516-t-lang"
-        },
-        {
-          "name": "S-waiting-on-t-lang",
-          "description": "Status: Awaiting decision from T-lang"
-        }
-      ],
-      "days_old": 250
     },
     {
       "title": "Stabilize rustdoc `--merge` `--parts-out-dir`, and `--include-parts-dir` options",
@@ -2056,7 +2037,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 292
+      "days_old": 293
     },
     {
       "title": "Stabilize -Zinstrument-mcount",
@@ -2077,7 +2058,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 308
+      "days_old": 309
     },
     {
       "title": "Stabilize `refcell_try_map`",
@@ -2098,7 +2079,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 308
+      "days_old": 309
     },
     {
       "title": "Stabilize `proc_macro_value` feature",
@@ -2189,7 +2170,7 @@
           "description": "Relevant to the rustdoc-frontend team, which will review and decide on the web UI/UX output."
         }
       ],
-      "days_old": 358
+      "days_old": 359
     },
     {
       "title": "Stabilize the `supertrait_item_shadowing` feature",
@@ -2324,7 +2305,7 @@
           "description": "Status: Waiting on approved PRs to documentation before merging"
         }
       ],
-      "days_old": 536
+      "days_old": 537
     },
     {
       "title": "Stabilize the `breakpoint` function",
@@ -2378,7 +2359,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 555
+      "days_old": 556
     },
     {
       "title": "Stabilize `fn_align`: `#[align(N)]` on functions",
@@ -2419,7 +2400,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 594
+      "days_old": 595
     },
     {
       "title": "Stabilize `offset_of_slice`",
@@ -2444,7 +2425,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 607
+      "days_old": 608
     },
     {
       "title": "Stabilize `derive(CoercePointee)`",
