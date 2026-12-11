@@ -1435,67 +1435,67 @@
           "title": "Tracking issue for release notes of #163458: stabilize {Rc, Arc}::is_unique",
           "number": 164905,
           "html_url": "https://github.com/rust-lang/rust/issues/164905",
-          "days_ago": 3
+          "days_ago": 4
         },
         {
           "title": "Lower UEFI targets through LLVM's *uefi triple",
           "number": 164716,
           "html_url": "https://github.com/rust-lang/rust/pull/164716",
-          "days_ago": 35
+          "days_ago": 36
         },
         {
           "title": "Make inline attributes apply to the generated `poll` in async fn",
           "number": 149245,
           "html_url": "https://github.com/rust-lang/rust/pull/149245",
-          "days_ago": 36
+          "days_ago": 37
         },
         {
           "title": "Stabilize `slice_split_once`",
           "number": 164641,
           "html_url": "https://github.com/rust-lang/rust/pull/164641",
-          "days_ago": 50
+          "days_ago": 51
         },
         {
           "title": "Tracking issue for release notes of #162840: tier 3 target policy: target CPU and features must be supported by upstream backend",
           "number": 164682,
           "html_url": "https://github.com/rust-lang/rust/issues/164682",
-          "days_ago": 50
+          "days_ago": 51
         },
         {
           "title": "Tracking issue for release notes of #144090: Make `IoSlice` and `IoSliceMut` methods unstably const",
           "number": 148108,
           "html_url": "https://github.com/rust-lang/rust/issues/148108",
-          "days_ago": 58
+          "days_ago": 59
         },
         {
           "title": "Update the minimum external LLVM to 22",
           "number": 163572,
           "html_url": "https://github.com/rust-lang/rust/pull/163572",
-          "days_ago": 68
+          "days_ago": 69
         },
         {
           "title": "windows-gnu: enable native TLS",
           "number": 159021,
           "html_url": "https://github.com/rust-lang/rust/pull/159021",
-          "days_ago": 69
+          "days_ago": 70
         },
         {
           "title": "Stabilize `funnel_shifts` (including `const`)",
           "number": 161015,
           "html_url": "https://github.com/rust-lang/rust/pull/161015",
-          "days_ago": 72
+          "days_ago": 73
         },
         {
           "title": "Guarantee 8 bytes of alignment of RawWakerVTable",
           "number": 158186,
           "html_url": "https://github.com/rust-lang/rust/pull/158186",
-          "days_ago": 74
+          "days_ago": 75
         },
         {
           "title": "Stabilize SyncView",
           "number": 163366,
           "html_url": "https://github.com/rust-lang/rust/pull/163366",
-          "days_ago": 75
+          "days_ago": 76
         }
       ]
     },
@@ -1512,55 +1512,55 @@
           "title": "Check privacy in anon const bodies",
           "number": 166791,
           "html_url": "https://github.com/rust-lang/rust/pull/166791",
-          "days_ago": 3
+          "days_ago": 4
         },
         {
           "title": "Fix x86 argument passing ABI for small integers",
           "number": 167002,
           "html_url": "https://github.com/rust-lang/rust/pull/167002",
-          "days_ago": 3
+          "days_ago": 4
         },
         {
           "title": "stabilize `-Znext-solver=globally`",
           "number": 164209,
           "html_url": "https://github.com/rust-lang/rust/pull/164209",
-          "days_ago": 6
+          "days_ago": 7
         },
         {
           "title": "Retry linking without `--no-rosegment` if unsupported",
           "number": 166973,
           "html_url": "https://github.com/rust-lang/rust/pull/166973",
-          "days_ago": 7
+          "days_ago": 8
         },
         {
           "title": "Enable static-pie on all Musl targets",
           "number": 166191,
           "html_url": "https://github.com/rust-lang/rust/pull/166191",
-          "days_ago": 17
+          "days_ago": 18
         },
         {
           "title": "Remove ebadf handling from stdio",
           "number": 166117,
           "html_url": "https://github.com/rust-lang/rust/pull/166117",
-          "days_ago": 20
+          "days_ago": 21
         },
         {
           "title": "Partially stabilize `ptr_alignment_type` as `alignment_type`",
           "number": 153261,
           "html_url": "https://github.com/rust-lang/rust/pull/153261",
-          "days_ago": 30
+          "days_ago": 31
         },
         {
           "title": "Lower #[no_mangle] to #[symbol_name]/#[link_name]",
           "number": 159374,
           "html_url": "https://github.com/rust-lang/rust/pull/159374",
-          "days_ago": 33
+          "days_ago": 34
         },
         {
           "title": "Drop array elements in order after a partial move",
           "number": 165037,
           "html_url": "https://github.com/rust-lang/rust/pull/165037",
-          "days_ago": 33
+          "days_ago": 34
         }
       ]
     }
@@ -1593,7 +1593,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 16
+      "days_old": 17
     },
     {
       "title": "Stabilize the order of query result encoding by sorting query results during encoding",
@@ -1618,7 +1618,7 @@
           "description": "Performance regression."
         }
       ],
-      "days_old": 16
+      "days_old": 17
     },
     {
       "title": "stabilize `Box::new_uninit_in` and `Box::new_zeroed_in`",
@@ -1746,7 +1746,7 @@
           "description": "Area: `std::time`"
         }
       ],
-      "days_old": 33
+      "days_old": 34
     },
     {
       "title": "Stabilize the outline-atomics target feature",
@@ -1788,7 +1788,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 44
+      "days_old": 45
     },
     {
       "title": "Stabilize `#[diagnostic::on_unknown]`",
@@ -1825,7 +1825,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 69
+      "days_old": 70
     },
     {
       "title": "Stabilize `iter_advance_by`",
@@ -1916,7 +1916,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 120
+      "days_old": 121
     },
     {
       "title": "Stabilize attributes on closure and method call expressions",
@@ -1949,7 +1949,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 143
+      "days_old": 144
     },
     {
       "title": "Stabilize `mpmc_channel`",
@@ -2012,7 +2012,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 249
+      "days_old": 250
     },
     {
       "title": "Stabilize rustdoc `--merge` `--parts-out-dir`, and `--include-parts-dir` options",
@@ -2079,7 +2079,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 309
+      "days_old": 310
     },
     {
       "title": "Stabilize `proc_macro_value` feature",
@@ -2104,7 +2104,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 311
+      "days_old": 312
     },
     {
       "title": "Stabilize `-Zdebuginfo-compression` as `-Cdebuginfo-compression`",
@@ -2133,7 +2133,7 @@
           "description": "Relevant for the Rust-for-Linux project"
         }
       ],
-      "days_old": 341
+      "days_old": 342
     },
     {
       "title": "Stabilize `doc_cfg` feature",
@@ -2219,7 +2219,7 @@
           "description": "Area: compiler-builtins (https://github.com/rust-lang/compiler-builtins)"
         }
       ],
-      "days_old": 398
+      "days_old": 399
     },
     {
       "title": "Stabilize Frontmatter",
@@ -2264,7 +2264,7 @@
           "description": "`#![feature(frontmatter)]`"
         }
       ],
-      "days_old": 412
+      "days_old": 413
     },
     {
       "title": "Stabilize `-Cmin-function-alignment`",
@@ -2338,7 +2338,7 @@
           "description": "Status: Awaiting decision from T-lang"
         }
       ],
-      "days_old": 547
+      "days_old": 548
     },
     {
       "title": "Stabilize `feature(more_qualified_paths)`",
@@ -2462,7 +2462,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 736
+      "days_old": 737
     }
   ],
   "current_versions": {
