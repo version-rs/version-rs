@@ -38,9 +38,9 @@ function ReleaseRow({ release, latestStable }: { release: Release; latestStable?
   return (
     <a
       href={`/v/${release.version}`}
-      className='group flex items-center justify-between gap-4 px-4 py-2.5 transition-colors hover:bg-muted/50'
+      className='group flex items-center justify-between gap-2 px-3 py-3 transition-colors hover:bg-rust/5 sm:px-5'
     >
-      <div className='flex min-w-0 items-center gap-2.5'>
+      <div className='flex min-w-0 items-center gap-1.5 sm:gap-2.5'>
         <span className='font-mono text-sm font-medium tabular-nums text-foreground transition-colors group-hover:text-rust'>
           {release.version}
         </span>
@@ -102,7 +102,7 @@ export default function VersionsBrowser({
             type='search'
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder='Filter by version (e.g. 1.85), channel, or year...'
+            placeholder='Version, channel, or year'
             aria-label='Filter Rust versions'
             className='pl-9 pr-8'
           />
@@ -129,11 +129,12 @@ export default function VersionsBrowser({
             <button
               key={option.key}
               type='button'
+              aria-pressed={tab === option.key}
               onClick={() => setTab(option.key)}
               className={cn(
-                'cursor-pointer rounded-md px-2.5 py-1.5 font-medium transition-colors',
+                'cursor-pointer rounded-md px-3 py-2 font-medium transition motion-safe:active:scale-95',
                 tab === option.key
-                  ? 'bg-background text-foreground shadow-2xs'
+                  ? 'bg-card text-rust shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >
@@ -165,7 +166,7 @@ export default function VersionsBrowser({
           {yearGroups.map(group => (
             <section key={group.year} className='space-y-2'>
               <div className='flex items-center justify-between px-1'>
-                <h2 className='font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground'>
+                <h2 className='section-title'>
                   {group.year}
                 </h2>
                 <span className='font-mono text-xs tabular-nums text-muted-foreground'>

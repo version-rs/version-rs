@@ -54,7 +54,6 @@ export type ChannelType = 'stable' | 'beta' | 'nightly' | 'upcoming'
 export function getChannelBadgeStyle(channel: ChannelType): {
   label: string
   className: string
-  dotClassName: string
   barClassName: string
   accentBorderClassName: string
 } {
@@ -64,7 +63,6 @@ export function getChannelBadgeStyle(channel: ChannelType): {
         label: 'Stable',
         className:
           'rounded-md border border-emerald-600/20 bg-emerald-600/10 text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-400',
-        dotClassName: 'bg-emerald-500',
         barClassName: 'bg-emerald-500',
         accentBorderClassName: 'hover:border-emerald-600/40 dark:hover:border-emerald-400/35',
       }
@@ -73,7 +71,6 @@ export function getChannelBadgeStyle(channel: ChannelType): {
         label: 'Beta',
         className:
           'rounded-md border border-amber-600/25 bg-amber-600/10 text-amber-700 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-400',
-        dotClassName: 'bg-amber-500',
         barClassName: 'bg-amber-500',
         accentBorderClassName: 'hover:border-amber-600/40 dark:hover:border-amber-400/35',
       }
@@ -82,7 +79,6 @@ export function getChannelBadgeStyle(channel: ChannelType): {
         label: 'Nightly',
         className:
           'rounded-md border border-purple-600/20 bg-purple-600/10 text-purple-700 dark:border-purple-400/20 dark:bg-purple-400/10 dark:text-purple-400',
-        dotClassName: 'bg-purple-500',
         barClassName: 'bg-purple-500',
         accentBorderClassName: 'hover:border-purple-600/40 dark:hover:border-purple-400/35',
       }
@@ -92,7 +88,6 @@ export function getChannelBadgeStyle(channel: ChannelType): {
         label: 'Upcoming',
         className:
           'rounded-md border border-rust/25 bg-rust-subtle text-rust',
-        dotClassName: 'bg-rust',
         barClassName: 'bg-rust',
         accentBorderClassName: 'hover:border-rust/40',
       }

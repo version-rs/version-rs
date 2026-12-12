@@ -23,6 +23,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-rust: var(--rust);
+  --color-signal: #ff5014;
   --color-rust-subtle: var(--rust-subtle);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -41,36 +42,36 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
 
   --animate-accordion-down: accordion-down 180ms cubic-bezier(0.22, 1, 0.36, 1);
   --animate-accordion-up: accordion-up 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  --background: oklch(0.99 0.004 75);
-  --foreground: oklch(0.18 0.01 45);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.01 45);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.01 45);
-  --primary: oklch(0.22 0.012 45);
-  --primary-foreground: oklch(0.99 0.004 75);
-  --secondary: oklch(0.955 0.006 70);
-  --secondary-foreground: oklch(0.22 0.012 45);
-  --muted: oklch(0.955 0.006 70);
-  --muted-foreground: oklch(0.48 0.012 55);
-  --accent: oklch(0.95 0.01 55);
-  --accent-foreground: oklch(0.2 0.01 45);
+  --background: #fafaf8;
+  --foreground: #151514;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: #f1f1ed;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: #595955;
+  --accent: #eaeae6;
+  --accent-foreground: var(--foreground);
   --destructive: oklch(0.58 0.24 28.48);
-  --border: oklch(0.90 0.008 70);
-  --input: oklch(0.88 0.008 70);
-  --ring: oklch(0.54 0.16 32 / 45%);
-  --rust: oklch(0.54 0.16 32);
-  --rust-subtle: oklch(0.54 0.16 32 / 10%);
+  --border: #d7d7d2;
+  --input: #cbcbc6;
+  --ring: var(--rust);
+  --rust: #d43d06;
+  --rust-subtle: color-mix(in oklab, var(--rust) 10%, transparent);
   --chart-1: oklch(0.65 0.22 36.85);
   --chart-2: oklch(0.6 0.11 184.15);
   --chart-3: oklch(0.4 0.07 227.18);
@@ -87,31 +88,19 @@
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-
-  --radius: 0.625rem;
 }
 
 .dark {
-  --background: oklch(0.145 0.008 45);
-  --foreground: oklch(0.95 0.006 75);
-  --card: oklch(0.185 0.009 45);
-  --card-foreground: oklch(0.95 0.006 75);
-  --popover: oklch(0.185 0.009 45);
-  --popover-foreground: oklch(0.95 0.006 75);
-  --primary: oklch(0.95 0.006 75);
-  --primary-foreground: oklch(0.16 0.008 45);
-  --secondary: oklch(0.23 0.01 45);
-  --secondary-foreground: oklch(0.95 0.006 75);
-  --muted: oklch(0.22 0.01 45);
-  --muted-foreground: oklch(0.68 0.01 60);
-  --accent: oklch(0.24 0.012 45);
-  --accent-foreground: oklch(0.95 0.006 75);
+  --background: #121211;
+  --foreground: #f8f8f5;
+  --card: #181817;
+  --secondary: #242421;
+  --muted-foreground: #acada8;
+  --accent: #2b2b29;
   --destructive: oklch(0.7 0.19 22.23);
-  --border: oklch(1 0.01 60 / 11%);
-  --input: oklch(1 0.01 60 / 15%);
-  --ring: oklch(0.68 0.15 36 / 50%);
-  --rust: oklch(0.68 0.15 36);
-  --rust-subtle: oklch(0.68 0.15 36 / 14%);
+  --border: #363632;
+  --input: #42423e;
+  --rust: #ff7138;
   --chart-1: oklch(0.49 0.24 264.4);
   --chart-2: oklch(0.7 0.16 160.43);
   --chart-3: oklch(0.77 0.17 65.36);
@@ -156,9 +145,18 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-rust;
+  }
   ::selection {
     background-color: var(--rust-subtle);
     color: var(--foreground);
+  }
+}
+
+@layer components {
+  .section-title {
+    @apply font-mono text-[17px] leading-[1.333] font-semibold tracking-[0.045em] uppercase;
   }
 }
 

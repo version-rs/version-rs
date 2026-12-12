@@ -9,7 +9,7 @@ const CTASection = () => {
       <div className='mx-auto max-w-4xl px-4 sm:px-6 lg:px-8'>
         <div className='flex flex-col justify-between gap-6 rounded-xl border border-border/80 border-t-2 border-t-rust/60 bg-card p-6 shadow-2xs sm:p-8 lg:flex-row lg:items-center'>
           <div className='space-y-2'>
-            <h2 className='text-xl font-semibold tracking-tight text-foreground sm:text-2xl'>
+            <h2 className='section-title'>
               Open Source on GitHub
             </h2>
             <p className='max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base'>

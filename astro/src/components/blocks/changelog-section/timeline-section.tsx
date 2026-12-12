@@ -1,4 +1,4 @@
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
+import { ArrowRightIcon, ArrowUpRightIcon, GitMergeIcon } from 'lucide-react'
 import TimelineItem from '@/components/timeline/timeline-items'
 import { Badge } from '@/components/ui/badge'
 import BadgeAccordion from '@/components/badge-accordion/badge-accordion'
@@ -20,20 +20,15 @@ function TimelineSection({ releases }: { releases: Release[] }) {
   const latestStable = topReleases.find(r => !r.is_unreleased)?.version
 
   return (
-    <section className='py-12 md:py-16'>
-      <div className='mx-auto max-w-4xl px-4 sm:px-6 lg:px-8'>
-        <div className='mb-8 flex flex-wrap items-baseline justify-between gap-4'>
-          <div>
-            <h2 className='text-2xl font-semibold tracking-tight text-foreground'>Recent Releases</h2>
-            <p className='mt-1 text-sm text-muted-foreground'>
-              Latest 10 compiler milestones and release notes
-            </p>
-          </div>
+    <section className='py-10 md:py-12'>
+      <div className='mx-auto max-w-6xl px-4 sm:px-6 lg:px-8'>
+        <div className='mb-5 flex items-center justify-between gap-2 md:mb-7'>
+          <h2 className='section-title'>Recent Releases</h2>
           <a
             href='/versions'
-            className='group inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground'
+            className='group inline-flex items-center gap-1.5 text-xs font-medium text-rust transition-colors hover:text-foreground sm:text-sm'
           >
-            <span>Browse all {releases.length} releases</span>
+            <span>View all<span className='hidden sm:inline'> {releases.length} releases</span></span>
             <ArrowRightIcon className='size-4 transition-transform duration-150 group-hover:translate-x-0.5' />
           </a>
         </div>
@@ -50,15 +45,14 @@ function TimelineSection({ releases }: { releases: Release[] }) {
                 key={release.version}
                 date={formattedDate}
                 version={release.version}
-                dotClassName={badge ? badge.dotClassName : 'bg-muted-foreground/45'}
                 channelLabel={release.is_unreleased ? 'Expected' : undefined}
               >
-                <article className='rounded-xl border border-border/80 bg-card p-4 shadow-2xs transition-colors hover:border-border sm:p-5'>
-                  <div className='mb-3 flex flex-wrap items-center justify-between gap-2'>
+                <article className='rounded-md border-y p-4 transition-colors hover:border-foreground/20 sm:px-6 sm:py-5'>
+                  <div className='flex flex-wrap items-center justify-between gap-2'>
                     <div className='flex flex-wrap items-center gap-2.5'>
                       <a
                         href={`/v/${release.version}`}
-                        className='text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-rust'
+                        className='text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-rust sm:text-xl'
                       >
                         Rust <span className='font-mono tabular-nums'>{release.version}</span>
                       </a>
@@ -66,7 +60,7 @@ function TimelineSection({ releases }: { releases: Release[] }) {
                       {badge && (
                         channel && channel !== 'upcoming' ? (
                           <a href={`/${channel}`}>
-                            <Badge variant='outline' className={badge.className}>
+                            <Badge variant='outline' className='rounded-none border-transparent bg-rust-subtle text-rust'>
                               {badge.label}
                             </Badge>
                           </a>
@@ -76,30 +70,35 @@ function TimelineSection({ releases }: { releases: Release[] }) {
                           </Badge>
                         )
                       )}
-
-                      <span className='font-mono text-xs tabular-nums text-muted-foreground md:hidden'>
-                        {formattedDate}
-                      </span>
                     </div>
 
                     <a
                       href={`/v/${release.version}`}
-                      className='group inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground'
+                      className='group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-rust'
                     >
                       <span>Details</span>
                       <ArrowRightIcon className='size-3.5 transition-transform duration-150 group-hover:translate-x-0.5' />
                     </a>
                   </div>
 
-                  {categorized.length > 0 && <BadgeAccordion data={categorized} />}
+                  <p className='mt-1 text-xs text-muted-foreground md:hidden'>
+                    {release.is_unreleased ? 'Expected' : 'Released'} {formattedDate}
+                  </p>
+
+                  {categorized.length > 0 && (
+                    <div className='mt-4 border-t pt-3'>
+                      <BadgeAccordion data={categorized} defaultExpanded={channel === 'stable'} />
+                    </div>
+                  )}
 
                   {release.issues && release.issues.length > 0 && (
-                    <div className='mt-3 rounded-lg border border-border/70 bg-muted/35 p-3.5'>
-                      <div className='mb-2 flex items-center justify-between gap-2 text-xs font-medium text-muted-foreground'>
-                        <span>Merged PRs</span>
-                        <span className='font-mono tabular-nums'>{release.issues.length}</span>
+                    <div className='mt-4 border-t pt-4'>
+                      <div className='mb-2 flex items-center gap-2 text-sm font-medium'>
+                        <GitMergeIcon className='size-4 text-muted-foreground' />
+                        Merged PRs
+                        <span className='rounded-md bg-muted px-1.5 font-mono text-xs leading-5'>{release.issues.length}</span>
                       </div>
-                      <ul className='space-y-1.5 text-sm'>
+                      <ul className='space-y-2 text-sm'>
                         {release.issues.slice(0, 5).map(issue => (
                           <li key={issue.number} className='flex items-start justify-between gap-3'>
                             <a
@@ -109,7 +108,7 @@ function TimelineSection({ releases }: { releases: Release[] }) {
                               className='group/pr inline-flex min-w-0 items-baseline gap-1.5 text-foreground/90 transition-colors hover:text-rust'
                             >
                               <span
-                                className='min-w-0 break-words'
+                                className='min-w-0 [overflow-wrap:anywhere]'
                                 dangerouslySetInnerHTML={{ __html: convertInlineMarkdown(issue.title) }}
                               />
                               <ArrowUpRightIcon className='size-3 shrink-0 translate-y-0.5 text-muted-foreground/60 transition-transform duration-150 group-hover/pr:translate-x-0.5 group-hover/pr:-translate-y-0.5 group-hover/pr:text-rust' />
@@ -123,7 +122,7 @@ function TimelineSection({ releases }: { releases: Release[] }) {
                       {release.issues.length > 5 && (
                         <a
                           href={`/v/${release.version}`}
-                          className='mt-2.5 inline-block text-xs font-medium text-muted-foreground transition-colors hover:text-foreground'
+                          className='mt-3 inline-block text-sm font-medium text-rust transition-colors hover:text-foreground'
                         >
                           +{release.issues.length - 5} more in Rust {release.version} &rarr;
                         </a>

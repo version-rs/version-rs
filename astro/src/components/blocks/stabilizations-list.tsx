@@ -108,7 +108,7 @@ export default function StabilizationsList({ prs }: { prs: StabilizationPr[] }) 
               type='search'
               value={query}
               onChange={e => setQuery(e.target.value)}
-              placeholder='Search by title, #PR number, or label...'
+              placeholder='Title, PR number, or label'
               aria-label='Search stabilization pull requests'
               className='pl-9 pr-8'
             />
@@ -135,11 +135,12 @@ export default function StabilizationsList({ prs }: { prs: StabilizationPr[] }) 
               <button
                 key={option.key}
                 type='button'
+                aria-pressed={sortBy === option.key}
                 onClick={() => setSortBy(option.key)}
                 className={cn(
-                  'cursor-pointer rounded-md px-2.5 py-1.5 font-medium transition-colors',
+                  'cursor-pointer rounded-md px-3 py-2 font-medium transition motion-safe:active:scale-95',
                   sortBy === option.key
-                    ? 'bg-background text-foreground shadow-2xs'
+                    ? 'bg-card text-rust shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 )}
               >
@@ -243,14 +244,14 @@ export default function StabilizationsList({ prs }: { prs: StabilizationPr[] }) 
           {filteredPrs.map(pr => (
             <article
               key={pr.number}
-              className='rounded-xl border border-border/80 bg-card p-4 shadow-2xs transition-colors hover:border-foreground/25'
+              className='rounded-md border border-border/80 bg-card p-4 transition-colors hover:border-foreground/25'
             >
               <div className='flex items-start justify-between gap-3'>
                 <a
                   href={pr.url}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='group/link min-w-0 text-base font-medium leading-snug text-foreground transition-colors hover:text-rust'
+                  className='group/link min-w-0 text-base font-medium leading-snug [overflow-wrap:anywhere] text-foreground transition-colors hover:text-rust'
                 >
                   <span dangerouslySetInnerHTML={{ __html: convertInlineMarkdown(pr.title) }} />
                   <ArrowUpRightIcon className='ml-1 inline-block size-3.5 -translate-y-px text-muted-foreground/60 transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-rust' />

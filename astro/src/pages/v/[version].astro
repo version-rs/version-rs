@@ -176,7 +176,7 @@ const pageType = release.is_unreleased ? 'website' : 'article'
     {release.issues && release.issues.length > 0 && (
       <section class='mb-8'>
         <div class='mb-3 flex items-baseline justify-between gap-2'>
-          <h2 class='text-lg font-semibold tracking-tight text-foreground'>Merged PRs</h2>
+          <h2 class='section-title'>Merged PRs</h2>
           <span class='font-mono text-xs tabular-nums text-muted-foreground'>
             {release.issues.length} total
           </span>
@@ -202,7 +202,7 @@ const pageType = release.is_unreleased ? 'website' : 'article'
 
     {categorized.length > 0 && (
       <section class='mb-8'>
-        <h2 class='mb-3 text-lg font-semibold tracking-tight text-foreground'>What&apos;s Changed</h2>
+        <h2 class='section-title mb-3'>What&apos;s Changed</h2>
         <div class='rounded-xl border border-border/80 bg-card p-4 shadow-2xs sm:p-5'>
           <BadgeAccordion data={categorized} client:load />
         </div>

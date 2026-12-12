@@ -9,6 +9,7 @@ type CategorizedChange = {
 
 type BadgeAccordionProps = {
   data: CategorizedChange[]
+  defaultExpanded?: boolean
 }
 
 const BADGE_CONFIG: Record<CategorizedChange['type'], { className: string; label: string }> = {
@@ -56,8 +57,8 @@ const BADGE_CONFIG: Record<CategorizedChange['type'], { className: string; label
 
 const allValues = (data: CategorizedChange[]) => data.map((_, i) => `item-${i}`)
 
-const BadgeAccordion = ({ data }: BadgeAccordionProps) => {
-  const [value, setValue] = useState<string[]>(() => allValues(data))
+const BadgeAccordion = ({ data, defaultExpanded = true }: BadgeAccordionProps) => {
+  const [value, setValue] = useState<string[]>(() => (defaultExpanded ? allValues(data) : []))
 
   if (!data || data.length === 0) return null
 
@@ -104,7 +105,7 @@ const BadgeAccordion = ({ data }: BadgeAccordionProps) => {
                 </div>
               </AccordionTrigger>
               <AccordionContent>
-                <ul className='list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground marker:text-muted-foreground/50'>
+                <ul className='list-disc space-y-2 pl-5 text-sm [overflow-wrap:anywhere] leading-relaxed text-muted-foreground marker:text-muted-foreground/50'>
                   {item.items.map((listItem, listIndex) => (
                     <li key={listIndex} dangerouslySetInnerHTML={{ __html: listItem }} />
                   ))}

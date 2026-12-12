@@ -13,7 +13,7 @@ const footerLinks = [
 const Footer = () => {
   return (
     <footer className='border-t border-border/70 bg-background'>
-      <div className='mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8'>
+      <div className='mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8'>
         <div className='flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center'>
           <div className='space-y-1'>
             <a href='/' className='inline-block'>
@@ -24,7 +24,7 @@ const Footer = () => {
             </p>
           </div>
 
-          <div className='flex flex-wrap items-center gap-x-5 gap-y-2 text-sm'>
+          <div className='flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[13px] tracking-[-0.03em]'>
             {footerLinks.map(link => (
               <a
                 key={link.href}

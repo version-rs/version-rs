@@ -59,7 +59,7 @@ export default function UpcomingMilestones({
           <article
             key={release.version}
             className={cn(
-              'rounded-xl border border-border/80 bg-card p-5 shadow-2xs transition-colors',
+              'rounded-md border border-border/80 bg-card p-5 transition-colors',
               badge.accentBorderClassName
             )}
           >

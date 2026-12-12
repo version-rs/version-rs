@@ -1,8 +1,6 @@
-import { ArrowUpRightIcon } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
-import { CopyCommand } from '@/components/ui/copy-command'
-import { formatReleaseDate, getChannelBadgeStyle, type ChannelType } from '@/lib/releases'
-import { cn } from '@/lib/utils'
+import { GitPullRequestIcon, LayersIcon } from 'lucide-react'
+import ChannelCard from '@/components/blocks/channel-card'
+import type { ChannelType } from '@/lib/releases'
 
 export type HeroChannel = {
   channel: Extract<ChannelType, 'stable' | 'beta' | 'nightly'>
@@ -20,83 +18,47 @@ type HeroSectionProps = {
 
 function HeroSection({ channels = [], totalReleases = 0, openPrCount = 0 }: HeroSectionProps) {
   return (
-    <section
-      id='home'
-      className='border-b border-border/60 bg-gradient-to-b from-rust/[0.035] to-transparent dark:from-rust/[0.06]'
-    >
-      <div className='mx-auto max-w-5xl px-4 pt-12 pb-12 sm:px-6 md:pt-16 md:pb-14 lg:px-8'>
-        <div className='mx-auto max-w-2xl text-center'>
-          <div className='mb-4 inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-2xs'>
-            <span className='font-mono text-rust'>rustc</span>
-            <span className='text-border' aria-hidden='true'>/</span>
-            <span>6-week release tracker</span>
-          </div>
+    <section id='home'>
+      <div className='relative mx-auto max-w-6xl px-4 pt-8.5 pb-6 sm:px-6 md:pt-13 md:pb-12 lg:px-8'>
+        <h1 className='text-[clamp(35px,10.5vw,54px)] leading-[1.015] font-[650] tracking-[-0.065em] text-balance md:max-w-[56%] md:text-[clamp(44px,5.2vw,74px)]'>
+          Rust Compiler Releases<span aria-hidden='true' className='text-signal'>.</span>
+        </h1>
+        <p className='mt-5 text-base leading-relaxed text-muted-foreground md:max-w-[min(51%,480px)]'>
+          Follow Rust’s six-week release cycle, explore changelogs, and track upcoming stabilizations.
+        </p>
 
-          <h1 className='text-3xl font-semibold tracking-tight text-foreground sm:text-4xl'>
-            Rust Compiler Releases
-          </h1>
-
-          <p className='mt-3 text-base text-muted-foreground sm:text-lg'>
-            Track stable, beta, and nightly toolchains, categorized changelogs, and active stabilization PRs.
-          </p>
-
-          {(totalReleases > 0 || openPrCount > 0) && (
-            <div className='mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground'>
-              {totalReleases > 0 && (
-                <a href='/versions' className='transition-colors hover:text-foreground'>
-                  <span className='font-mono font-medium tabular-nums text-foreground'>{totalReleases}</span>{' '}
-                  tracked releases
-                </a>
-              )}
-              {totalReleases > 0 && openPrCount > 0 && (
-                <span className='text-border' aria-hidden='true'>&middot;</span>
-              )}
-              {openPrCount > 0 && (
-                <a href='/stabilizations' className='transition-colors hover:text-foreground'>
-                  <span className='font-mono font-medium tabular-nums text-foreground'>{openPrCount}</span>{' '}
-                  open stabilization PRs
-                </a>
-              )}
-            </div>
-          )}
-        </div>
-
-        {channels.length > 0 && (
-          <div className='mx-auto mt-8 grid max-w-4xl gap-3.5 sm:grid-cols-3'>
-            {channels.map(ch => {
-              const badge = getChannelBadgeStyle(ch.channel)
-              return (
-                <div
-                  key={ch.channel}
-                  className={cn(
-                    'flex flex-col justify-between rounded-xl border border-border/80 bg-card p-4 text-left shadow-2xs transition-colors duration-150',
-                    badge.accentBorderClassName
-                  )}
-                >
-                  <a href={`/v/${ch.version}`} className='group block focus-visible:outline-none'>
-                    <div className='flex items-center justify-between gap-2'>
-                      <Badge variant='outline' className={badge.className}>
-                        {badge.label}
-                      </Badge>
-                      <ArrowUpRightIcon className='size-4 text-muted-foreground/60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground' />
-                    </div>
-                    <div className='mt-3 font-mono text-2xl font-semibold tracking-tight tabular-nums text-foreground'>
-                      {ch.version}
-                    </div>
-                    <div className='mt-1 font-mono text-xs tabular-nums text-muted-foreground'>
-                      {ch.isUnreleased ? 'Expected' : 'Released'} {formatReleaseDate(ch.date)}
-                    </div>
-                  </a>
-
-                  <div className='mt-3 border-t border-border/60 pt-3'>
-                    <CopyCommand command={ch.command} compact />
-                  </div>
-                </div>
-              )
-            })}
+        {(totalReleases > 0 || openPrCount > 0) && (
+          <div className='mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px] leading-4 tracking-[-0.03em] max-[370px]:text-[10px] max-[370px]:tracking-[-0.065em] sm:mt-5 sm:gap-x-5 md:text-[13px] md:leading-[1.43]'>
+            {totalReleases > 0 && (
+              <a href='/versions' className='flex items-center gap-1.5 transition-colors hover:text-rust'>
+                <LayersIcon className='mr-0.5 size-4 text-rust' />
+                <strong className='font-semibold'>{totalReleases}</strong> releases
+              </a>
+            )}
+            {totalReleases > 0 && openPrCount > 0 && (
+              <span className='h-4 w-px bg-foreground/20' aria-hidden='true' />
+            )}
+            {openPrCount > 0 && (
+              <a href='/stabilizations' className='flex items-center gap-1.5 transition-colors hover:text-rust'>
+                <GitPullRequestIcon className='mr-0.5 size-4 text-rust' />
+                <strong className='font-semibold'>{openPrCount}</strong> open stabilization PRs
+              </a>
+            )}
           </div>
         )}
+        <div
+          aria-hidden='true'
+          className="mt-4.5 h-[165px] bg-[url('/blueprint.svg')] bg-contain bg-center bg-no-repeat md:absolute md:top-[6%] md:right-0 md:mt-0 md:h-[88%] md:w-[47%] dark:mix-blend-screen dark:hue-rotate-180 dark:invert"
+        />
       </div>
+
+      {channels.length > 0 && (
+        <div className='mx-auto grid max-w-6xl px-4 sm:px-6 md:grid-cols-3 lg:px-8'>
+          {channels.map(ch => (
+            <ChannelCard key={ch.channel} {...ch} href={`/v/${ch.version}`} joined />
+          ))}
+        </div>
+      )}
     </section>
   )
 }

@@ -11,7 +11,7 @@ const pageTitle = 'All Versions — Rust Compiler'
 ---
 
 <Layout title={pageTitle} description='Browse all Rust compiler releases.'>
-  <div class='mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 md:py-12'>
+  <div class='mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 md:py-12 lg:px-8'>
     <a
       href='/'
       class='mb-5 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground'
@@ -21,7 +21,7 @@ const pageTitle = 'All Versions — Rust Compiler'
 
     <div class='mb-8 flex flex-wrap items-end justify-between gap-4'>
       <div>
-        <h1 class='text-3xl font-semibold tracking-tight text-foreground'>All Versions</h1>
+        <h1 class='text-3xl font-semibold tracking-[-0.04em] sm:text-4xl'>All Versions</h1>
         <p class='mt-1.5 text-sm text-muted-foreground sm:text-base'>
           Complete archive of Rust compiler releases from <span class='font-mono text-foreground'>0.1.0</span> to{' '}
           <span class='font-mono text-foreground'>{releases[0]?.version || 'latest'}</span>.

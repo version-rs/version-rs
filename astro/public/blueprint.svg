@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-labelledby="blueprint-title">
+  <title id="blueprint-title">Exploded technical drawing of a Rust compiler chip</title>
+  <defs>
+    <pattern id="blueprint-hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 4 4 0M3 5 5 3" fill="none" stroke="#293034" stroke-width=".55"/>
+    </pattern>
+    <pattern id="blueprint-accent-hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 4 4 0M3 5 5 3" fill="none" stroke="#fff" stroke-width=".65"/>
+    </pattern>
+    <g id="blueprint-cross" fill="none" stroke="currentColor" stroke-width=".75">
+      <path d="M-7 0H7M0-7V7"/>
+      <circle r="2.5"/>
+    </g>
+    <g id="blueprint-seat" fill="none" stroke="#242729" stroke-width=".8">
+      <circle r="4.35"/>
+      <circle r="2.35"/>
+      <path d="M-1.15 0H1.15M0-1.15V1.15" stroke-width=".6"/>
+    </g>
+  </defs>
+
+  <g fill="none" stroke="#909497" stroke-width=".7">
+    <path d="M69 46H88L126.85 70.68M359.15 70.68 410 49H447M119 176 78 193.5H47M367 176 414 196H450"/>
+    <path d="M53 145H99l37.625-26M243 4V252M126.85 70.68V173M359.15 70.68V173" stroke-dasharray="3 4"/>
+    <path d="M94 87 108 81M375 78 390 72M97 200 112 194M374 194 391 201M396 200l7-16M87 186l6 15"/>
+    <path d="M61 145v-8M66 145v-5M71 145v-8M76 145v-5M81 145v-8M425 49v-7M430 49v-4M435 49v-7"/>
+    <use href="#blueprint-cross" x="69" y="46" color="#909497"/>
+    <use href="#blueprint-cross" x="447" y="49" color="#909497"/>
+    <use href="#blueprint-cross" x="47" y="193.5" color="#909497"/>
+    <use href="#blueprint-cross" x="450" y="196" color="#909497"/>
+  </g>
+
+  <g fill="#fff" stroke="#242729" stroke-width="1.35" stroke-linejoin="round">
+    <path d="M119 176 243 229 367 176v12l-124 53-124-53Z"/>
+    <path d="M119 176 243 229v12l-124-53Z" fill="url(#blueprint-hatch)" stroke="none"/>
+    <path d="M243 123 367 176 243 229 119 176Z"/>
+    <path d="M243 229v12M124 185l119 51 119-51" fill="none" stroke-width=".65"/>
+    <g transform="matrix(1.07826 .46087 -1.07826 .46087 243 123)" stroke-width=".85">
+      <path d="M9 5h97l4 4v97l-4 4H9l-4-4V9Z" fill="none"/>
+      <path d="M11 8h14m65 0h14m3 3v14m0 65v14m-3 3H90m-65 0H11m-3-3V90m0-65V11" fill="none" stroke-width=".55"/>
+      <use href="#blueprint-seat" x="96.5" y="96.5"/>
+      <use href="#blueprint-seat" x="96.5" y="18.5"/>
+      <use href="#blueprint-seat" x="18.5" y="96.5"/>
+      <path d="M23 101h42l6-6h13m10-10V74l7-7V25M33 96h22m41-41V33" fill="none" stroke-width=".55"/>
+    </g>
+  </g>
+
+  <g fill="#fff" stroke="#ff5014" stroke-width="1.35" stroke-linejoin="round">
+    <path d="M136.625 119 243 165 349.375 119v10L243 175l-106.375-46Z" fill="#ff5014"/>
+    <path d="M136.625 119 243 165v10l-106.375-46Z" fill="url(#blueprint-accent-hatch)" stroke="none"/>
+    <path d="M243 73 349.375 119 243 165 136.625 119Z"/>
+    <path d="M243 165v10M252 169.61l88-38.05" fill="none" stroke="#fff" stroke-width=".65"/>
+    <g transform="matrix(.925 .4 -.925 .4 243 73)" stroke-width=".8">
+      <path d="M7 4h101l3 3v101l-3 3H7l-3-3V7Z" fill="none"/>
+      <path d="M14 101h23l5-5h22l7 7h24l8-8V71l-7-7V42l5-5V14" fill="none"/>
+      <path d="M32 105h7l5-5h18l7 7h29l9-9V69l-7-7V44l5-5v-7" fill="none" stroke-width=".55"/>
+      <circle cx="14" cy="101" r="1.85"/>
+      <circle cx="101" cy="14" r="1.85"/>
+      <circle cx="87" cy="103" r="1.55"/>
+      <circle cx="103" cy="87" r="1.55"/>
+      <path d="M60 84h15l7 7h9v-9l-7-7V60" fill="none" stroke-width=".55"/>
+      <circle cx="60" cy="84" r="1.55"/>
+      <circle cx="84" cy="60" r="1.55"/>
+    </g>
+  </g>
+
+  <g fill="#fff" stroke="#242729" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M126.85 70.68 243 120.36 359.15 70.68v11L243 131.36l-116.15-49.68Z"/>
+    <path d="M126.85 70.68 243 120.36v11l-116.15-49.68Z" fill="url(#blueprint-hatch)" stroke="none"/>
+    <path d="M243 21 359.15 70.68 243 120.36 126.85 70.68Z"/>
+    <path d="M243 120.36v11M247 125.65l107.15-45.83M331 83v4.1m5-6.25v4.1m5-6.25v4.1m5-6.25v4.1" fill="none" stroke-width=".7"/>
+    <g transform="matrix(1.01 .432 -1.01 .432 243 21)" stroke-width="1">
+      <path d="M8 4h99l4 4v99l-4 4H8l-4-4V8Z" fill="none"/>
+      <path d="M26 9h63m17 17v63m-17 17H26M9 89V26" fill="none" stroke-width=".55"/>
+      <use href="#blueprint-seat" x="14.5" y="14.5"/>
+      <use href="#blueprint-seat" x="100.5" y="14.5"/>
+      <use href="#blueprint-seat" x="100.5" y="100.5"/>
+      <use href="#blueprint-seat" x="14.5" y="100.5"/>
+      <path d="M25 20h12l6 6h7M20 25v12l6 6v7M95 90V78l-6-6v-7m1 30H78l-6-6h-7" fill="none" stroke-width=".65"/>
+      <path d="M82 19h8l6 6v8M33 96h-8l-6-6v-8" fill="none" stroke-width=".65"/>
+      <circle cx="50" cy="26" r="1.2"/>
+      <circle cx="26" cy="50" r="1.2"/>
+      <circle cx="65" cy="89" r="1.2"/>
+      <circle cx="89" cy="65" r="1.2"/>
+      <path d="M105 36v14m0 4v6m-69 45h14m4 0h6" fill="none" stroke="#ff5014" stroke-width="1.05"/>
+      <g transform="translate(57.5 57.5)">
+        <path d="M-5.953 -22.216L-3.598 -22.717L-3.073 -27.831L3.073 -27.831L3.598 -22.717L5.953 -22.216L8.242 -21.472L11.255 -25.639L16.576 -22.566L14.474 -17.874L16.263 -16.263L17.874 -14.474L22.566 -16.576L25.639 -11.255L21.472 -8.242L22.216 -5.953L22.717 -3.598L27.831 -3.073L27.831 3.073L22.717 3.598L22.216 5.953L21.472 8.242L25.639 11.255L22.566 16.576L17.874 14.474L16.263 16.263L14.474 17.874L16.576 22.566L11.255 25.639L8.242 21.472L5.953 22.216L3.598 22.717L3.073 27.831L-3.073 27.831L-3.598 22.717L-5.953 22.216L-8.242 21.472L-11.255 25.639L-16.576 22.566L-14.474 17.874L-16.263 16.263L-17.874 14.474L-22.566 16.576L-25.639 11.255L-21.472 8.242L-22.216 5.953L-22.717 3.598L-27.831 3.073L-27.831 -3.073L-22.717 -3.598L-22.216 -5.953L-21.472 -8.242L-25.639 -11.255L-22.566 -16.576L-17.874 -14.474L-16.263 -16.263L-14.474 -17.874L-16.576 -22.566L-11.255 -25.639L-8.242 -21.472Z" fill="#fff" stroke-width="1.45"/>
+        <circle r="20.7" fill="none" stroke-width=".65"/>
+        <path d="M-12-12H2q8 0 8 7 0 5-5 7l5 7h3v3H6L-1 3h-3v6h3v3h-11V9h3V-9h-3ZM-4-8v7h5q4 0 4-3.5T1-8Z" fill="#242729" stroke="none" fill-rule="evenodd"/>
+        <path d="M0-25v2m25 23h-2M0 25v-2M-25 0h2" fill="none" stroke-width=".65"/>
+      </g>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#ff5014" stroke-width=".75">
+    <path d="M346 132.55l42-17.2h37"/>
+    <circle cx="346" cy="132.55" r="1.7" fill="#ff5014"/>
+    <path d="M425 112v6.7m-6-5v3.3m-6-3.3v3.3"/>
+  </g>
+</svg>

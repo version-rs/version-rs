@@ -28,7 +28,7 @@ const FAQ = () => {
     <section className='border-t border-border/60 py-12 md:py-16'>
       <div className='mx-auto max-w-3xl px-4 sm:px-6 lg:px-8'>
         <div className='mb-8 text-center'>
-          <h2 className='text-2xl font-semibold tracking-tight text-foreground sm:text-3xl'>
+          <h2 className='section-title'>
             Frequently Asked Questions
           </h2>
           <p className='mt-2 text-sm text-muted-foreground sm:text-base'>

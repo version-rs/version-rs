@@ -39,16 +39,16 @@ const Header = ({ className, currentPath = '/' }: { className?: string; currentP
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 h-15 border-b border-border/70 bg-background/85 backdrop-blur-md',
+        'sticky top-0 z-50 h-16 border-b border-border bg-background/95 backdrop-blur-md',
         className
       )}
     >
-      <div className='mx-auto flex h-full max-w-5xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8'>
+      <div className='mx-auto flex h-full max-w-6xl items-center gap-4 px-4 sm:px-6 md:gap-12 lg:px-8'>
         <a href='/' className='shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
           <Logo />
         </a>
 
-        <nav aria-label='Main navigation' className='hidden items-center gap-1 md:flex'>
+        <nav aria-label='Main navigation' className='hidden h-full items-center gap-7 font-mono text-[13px] tracking-[-0.03em] md:flex'>
           {navItems.map(item => {
             const active = isNavActive(pathname, item.href)
             return (
@@ -57,10 +57,10 @@ const Header = ({ className, currentPath = '/' }: { className?: string; currentP
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                  'relative flex h-full items-center font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:bg-rust after:transition-transform',
                   active
-                    ? 'bg-secondary text-foreground'
-                    : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
+                    ? 'text-rust'
+                    : 'text-muted-foreground after:scale-x-0 hover:text-rust hover:after:scale-x-100'
                 )}
               >
                 {item.title}
@@ -69,11 +69,11 @@ const Header = ({ className, currentPath = '/' }: { className?: string; currentP
           })}
         </nav>
 
-        <div className='hidden items-center gap-1 md:flex'>
+        <div className='ml-auto flex items-center gap-2'>
           <Button
             variant='ghost'
             size='icon'
-            className='size-8 text-muted-foreground hover:text-foreground'
+            className='hidden size-9 text-foreground hover:text-rust md:inline-flex'
             asChild
           >
             <a
@@ -82,18 +82,14 @@ const Header = ({ className, currentPath = '/' }: { className?: string; currentP
               rel='noopener noreferrer'
               aria-label='GitHub repository'
             >
-              <GithubMark className='size-4' />
+              <GithubMark className='size-5' />
             </a>
           </Button>
           <ThemeToggle />
-        </div>
-
-        <div className='flex items-center gap-1.5 md:hidden'>
-          <ThemeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant='ghost' size='icon' className='size-8 text-muted-foreground hover:text-foreground'>
-                <MenuIcon className='size-4' />
+              <Button variant='ghost' size='icon' className='size-9 text-foreground hover:text-rust md:hidden'>
+                <MenuIcon className='size-5' />
                 <span className='sr-only'>Menu</span>
               </Button>
             </DropdownMenuTrigger>
