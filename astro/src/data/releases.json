@@ -1615,7 +1615,7 @@
           "description": "Status: Awaiting decision from T-lang"
         }
       ],
-      "days_old": 1
+      "days_old": 2
     },
     {
       "title": "Stabilize feature `unix_kill_process_group`",
@@ -1644,7 +1644,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 19
+      "days_old": 20
     },
     {
       "title": "Stabilize the order of query result encoding by sorting query results during encoding",
@@ -1702,7 +1702,7 @@
           "description": "Area: Our favorite opsem complication"
         }
       ],
-      "days_old": 25
+      "days_old": 26
     },
     {
       "title": "Stabilize `Vec::repeat{_in}`",
@@ -1818,7 +1818,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 41
+      "days_old": 42
     },
     {
       "title": "stabilize unchecked_disjoint_bitor",
@@ -1876,7 +1876,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 72
+      "days_old": 73
     },
     {
       "title": "Stabilize `iter_advance_by`",
@@ -1905,7 +1905,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 79
+      "days_old": 80
     },
     {
       "title": "Stabilize `std::os::unix::process::CommandExt::chroot` (`process_chroot`)",
@@ -1938,7 +1938,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 84
+      "days_old": 85
     },
     {
       "title": "Stabilize `core::io::{Error(Kind), IoSlice(Mut), Result}`",
@@ -2017,7 +2017,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 163
+      "days_old": 164
     },
     {
       "title": "Stabilize `Rng` and `SystemRng`",
@@ -2088,7 +2088,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 296
+      "days_old": 297
     },
     {
       "title": "Stabilize -Zinstrument-mcount",
@@ -2130,7 +2130,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 312
+      "days_old": 313
     },
     {
       "title": "Stabilize `proc_macro_value` feature",
@@ -2155,7 +2155,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 314
+      "days_old": 315
     },
     {
       "title": "Stabilize `-Zdebuginfo-compression` as `-Cdebuginfo-compression`",
@@ -2221,7 +2221,7 @@
           "description": "Relevant to the rustdoc-frontend team, which will review and decide on the web UI/UX output."
         }
       ],
-      "days_old": 362
+      "days_old": 363
     },
     {
       "title": "Stabilize the `supertrait_item_shadowing` feature",
@@ -2356,7 +2356,7 @@
           "description": "Status: Waiting on approved PRs to documentation before merging"
         }
       ],
-      "days_old": 540
+      "days_old": 541
     },
     {
       "title": "Stabilize the `breakpoint` function",
@@ -2476,7 +2476,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 611
+      "days_old": 612
     },
     {
       "title": "Stabilize `derive(CoercePointee)`",
