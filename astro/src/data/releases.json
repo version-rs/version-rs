@@ -1848,7 +1848,7 @@
           "description": "Area: `std::time`"
         }
       ],
-      "days_old": 40
+      "days_old": 41
     },
     {
       "title": "Stabilize the outline-atomics target feature",
@@ -1890,7 +1890,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 51
+      "days_old": 52
     },
     {
       "title": "Stabilize `#[diagnostic::on_unknown]`",
@@ -2022,7 +2022,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 127
+      "days_old": 128
     },
     {
       "title": "Stabilize attributes on closure and method call expressions",
@@ -2055,7 +2055,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 150
+      "days_old": 151
     },
     {
       "title": "Stabilize `mpmc_channel`",
@@ -2239,7 +2239,7 @@
           "description": "Relevant for the Rust-for-Linux project"
         }
       ],
-      "days_old": 348
+      "days_old": 349
     },
     {
       "title": "Stabilize `doc_cfg` feature",
@@ -2325,7 +2325,7 @@
           "description": "Area: compiler-builtins (https://github.com/rust-lang/compiler-builtins)"
         }
       ],
-      "days_old": 405
+      "days_old": 406
     },
     {
       "title": "Stabilize Frontmatter",
@@ -2374,7 +2374,7 @@
           "description": "`#![feature(frontmatter)]`"
         }
       ],
-      "days_old": 419
+      "days_old": 420
     },
     {
       "title": "Stabilize `-Cmin-function-alignment`",
@@ -2572,7 +2572,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 743
+      "days_old": 744
     }
   ],
   "current_versions": {
