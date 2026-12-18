@@ -1666,7 +1666,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 5
+      "days_old": 6
     },
     {
       "title": "Stabilize feature `unix_kill_process_group`",
@@ -1753,7 +1753,7 @@
           "description": "Area: Our favorite opsem complication"
         }
       ],
-      "days_old": 29
+      "days_old": 30
     },
     {
       "title": "Stabilize `Vec::repeat{_in}`",
@@ -1823,7 +1823,7 @@
           "description": "Project group: Exploit mitigations"
         }
       ],
-      "days_old": 38
+      "days_old": 39
     },
     {
       "title": "Stabilize `core::time::Duration::as_millis_f{32,64}`",
@@ -1869,7 +1869,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 45
+      "days_old": 46
     },
     {
       "title": "stabilize unchecked_disjoint_bitor",
@@ -1960,7 +1960,7 @@
           "description": "Nominated for discussion during a libs team meeting."
         }
       ],
-      "days_old": 83
+      "days_old": 84
     },
     {
       "title": "Stabilize `std::os::unix::process::CommandExt::chroot` (`process_chroot`)",
@@ -1993,7 +1993,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 88
+      "days_old": 89
     },
     {
       "title": "Stabilize `core::io::{Error(Kind), IoSlice(Mut), Result}`",
@@ -2072,7 +2072,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 167
+      "days_old": 168
     },
     {
       "title": "Stabilize `Rng` and `SystemRng`",
@@ -2143,7 +2143,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 300
+      "days_old": 301
     },
     {
       "title": "Stabilize -Zinstrument-mcount",
@@ -2276,7 +2276,7 @@
           "description": "Relevant to the rustdoc-frontend team, which will review and decide on the web UI/UX output."
         }
       ],
-      "days_old": 366
+      "days_old": 367
     },
     {
       "title": "Stabilize the `supertrait_item_shadowing` feature",
@@ -2415,7 +2415,7 @@
           "description": "Status: Waiting on approved PRs to documentation before merging"
         }
       ],
-      "days_old": 544
+      "days_old": 545
     },
     {
       "title": "Stabilize the `breakpoint` function",
@@ -2469,7 +2469,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 563
+      "days_old": 564
     },
     {
       "title": "Stabilize `fn_align`: `#[align(N)]` on functions",
@@ -2510,7 +2510,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 602
+      "days_old": 603
     },
     {
       "title": "Stabilize `offset_of_slice`",
@@ -2535,7 +2535,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 615
+      "days_old": 616
     },
     {
       "title": "Stabilize `derive(CoercePointee)`",
