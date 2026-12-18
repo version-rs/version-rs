@@ -1617,7 +1617,7 @@
           "description": "Area: `std::net`"
         }
       ],
-      "days_old": 2
+      "days_old": 3
     },
     {
       "title": "stabilize c-variadic definitions on sparc",
@@ -1695,7 +1695,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 23
+      "days_old": 24
     },
     {
       "title": "Stabilize the order of query result encoding by sorting query results during encoding",
@@ -1927,7 +1927,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 76
+      "days_old": 77
     },
     {
       "title": "Stabilize `iter_advance_by`",
@@ -2185,7 +2185,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 316
+      "days_old": 317
     },
     {
       "title": "Stabilize `proc_macro_value` feature",
