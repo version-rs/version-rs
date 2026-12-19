@@ -1815,7 +1815,7 @@
           "description": "Area: `[T]` and `Vec<T>`"
         }
       ],
-      "days_old": 31
+      "days_old": 32
     },
     {
       "title": "Stabilize stack-protector (try 2)",
@@ -1852,7 +1852,7 @@
           "description": "Project group: Exploit mitigations"
         }
       ],
-      "days_old": 39
+      "days_old": 40
     },
     {
       "title": "Stabilize `core::time::Duration::as_millis_f{32,64}`",
@@ -2193,7 +2193,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 317
+      "days_old": 318
     },
     {
       "title": "Stabilize `refcell_try_map`",
@@ -2498,7 +2498,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 564
+      "days_old": 565
     },
     {
       "title": "Stabilize `fn_align`: `#[align(N)]` on functions",
@@ -2539,7 +2539,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 603
+      "days_old": 604
     },
     {
       "title": "Stabilize `offset_of_slice`",
@@ -2564,7 +2564,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 616
+      "days_old": 617
     },
     {
       "title": "Stabilize `derive(CoercePointee)`",
