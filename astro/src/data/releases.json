@@ -1638,7 +1638,7 @@
           "description": "Area: `std::net`"
         }
       ],
-      "days_old": 3
+      "days_old": 4
     },
     {
       "title": "stabilize c-variadic definitions on sparc",
@@ -2239,7 +2239,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 319
+      "days_old": 320
     },
     {
       "title": "Stabilize `-Zdebuginfo-compression` as `-Cdebuginfo-compression`",
