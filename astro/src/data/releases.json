@@ -1613,8 +1613,8 @@
           "description": "Relevant to the compiler team, which will review and decide on the PR/issue."
         },
         {
-          "name": "S-waiting-on-review",
-          "description": "Status: Awaiting review from the assignee but also interested parties."
+          "name": "S-waiting-on-bors",
+          "description": "Status: Waiting on bors to run and complete tests. Bors will change the label on completion."
         },
         {
           "name": "T-libs",
@@ -1650,7 +1650,7 @@
           "description": "Area: `std::net`"
         }
       ],
-      "days_old": 4
+      "days_old": 5
     },
     {
       "title": "stabilize c-variadic definitions on sparc",
@@ -2251,7 +2251,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 320
+      "days_old": 321
     },
     {
       "title": "Stabilize `-Zdebuginfo-compression` as `-Cdebuginfo-compression`",
