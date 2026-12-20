@@ -1603,27 +1603,6 @@
   ],
   "stabilization_prs": [
     {
-      "title": "Stabilize once_cell_get_mut",
-      "number": 167851,
-      "url": "https://github.com/rust-lang/rust/pull/167851",
-      "updated_at": "2026-12-18T22:44:16+00:00",
-      "labels": [
-        {
-          "name": "T-compiler",
-          "description": "Relevant to the compiler team, which will review and decide on the PR/issue."
-        },
-        {
-          "name": "S-waiting-on-bors",
-          "description": "Status: Waiting on bors to run and complete tests. Bors will change the label on completion."
-        },
-        {
-          "name": "T-libs",
-          "description": "Relevant to the library team, which will review and decide on the PR/issue."
-        }
-      ],
-      "days_old": 1
-    },
-    {
       "title": "Stabilize `tcp_keepalive`",
       "number": 167601,
       "url": "https://github.com/rust-lang/rust/pull/167601",
@@ -1699,7 +1678,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 7
+      "days_old": 8
     },
     {
       "title": "Stabilize feature `unix_kill_process_group`",
@@ -1732,7 +1711,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 25
+      "days_old": 26
     },
     {
       "title": "Stabilize the order of query result encoding by sorting query results during encoding",
@@ -1794,7 +1773,7 @@
           "description": "Area: Our favorite opsem complication"
         }
       ],
-      "days_old": 31
+      "days_old": 32
     },
     {
       "title": "Stabilize `Vec::repeat{_in}`",
@@ -1910,7 +1889,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 47
+      "days_old": 48
     },
     {
       "title": "stabilize unchecked_disjoint_bitor",
@@ -1968,7 +1947,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 78
+      "days_old": 79
     },
     {
       "title": "Stabilize `iter_advance_by`",
@@ -2001,7 +1980,7 @@
           "description": "Nominated for discussion during a libs team meeting."
         }
       ],
-      "days_old": 85
+      "days_old": 86
     },
     {
       "title": "Stabilize `std::os::unix::process::CommandExt::chroot` (`process_chroot`)",
@@ -2034,7 +2013,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 90
+      "days_old": 91
     },
     {
       "title": "Stabilize `core::io::{Error(Kind), IoSlice(Mut), Result}`",
@@ -2113,7 +2092,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 169
+      "days_old": 170
     },
     {
       "title": "Stabilize `Rng` and `SystemRng`",
@@ -2184,7 +2163,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 302
+      "days_old": 303
     },
     {
       "title": "Stabilize -Zinstrument-mcount",
@@ -2226,7 +2205,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 318
+      "days_old": 319
     },
     {
       "title": "Stabilize `proc_macro_value` feature",
@@ -2317,7 +2296,7 @@
           "description": "Relevant to the rustdoc-frontend team, which will review and decide on the web UI/UX output."
         }
       ],
-      "days_old": 368
+      "days_old": 369
     },
     {
       "title": "Stabilize the `supertrait_item_shadowing` feature",
@@ -2456,7 +2435,7 @@
           "description": "Status: Waiting on approved PRs to documentation before merging"
         }
       ],
-      "days_old": 546
+      "days_old": 547
     },
     {
       "title": "Stabilize the `breakpoint` function",
