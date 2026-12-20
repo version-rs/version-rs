@@ -1603,6 +1603,23 @@
   ],
   "stabilization_prs": [
     {
+      "title": "stabilize `<[MaybeUninit<T>]>::write_filled`",
+      "number": 167929,
+      "url": "https://github.com/rust-lang/rust/pull/167929",
+      "updated_at": "2026-12-20T15:58:14+00:00",
+      "labels": [
+        {
+          "name": "S-waiting-on-author",
+          "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
+        },
+        {
+          "name": "T-libs",
+          "description": "Relevant to the library team, which will review and decide on the PR/issue."
+        }
+      ],
+      "days_old": 0
+    },
+    {
       "title": "Stabilize `tcp_keepalive`",
       "number": 167601,
       "url": "https://github.com/rust-lang/rust/pull/167601",
@@ -1806,7 +1823,7 @@
           "description": "Area: `[T]` and `Vec<T>`"
         }
       ],
-      "days_old": 32
+      "days_old": 33
     },
     {
       "title": "Stabilize stack-protector (try 2)",
@@ -1843,7 +1860,7 @@
           "description": "Project group: Exploit mitigations"
         }
       ],
-      "days_old": 40
+      "days_old": 41
     },
     {
       "title": "Stabilize `core::time::Duration::as_millis_f{32,64}`",
@@ -2184,7 +2201,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 318
+      "days_old": 319
     },
     {
       "title": "Stabilize `refcell_try_map`",
@@ -2489,7 +2506,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 565
+      "days_old": 566
     },
     {
       "title": "Stabilize `fn_align`: `#[align(N)]` on functions",
@@ -2530,7 +2547,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 604
+      "days_old": 605
     },
     {
       "title": "Stabilize `offset_of_slice`",
@@ -2555,7 +2572,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 617
+      "days_old": 618
     },
     {
       "title": "Stabilize `derive(CoercePointee)`",
