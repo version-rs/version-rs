@@ -1612,6 +1612,43 @@
   ],
   "stabilization_prs": [
     {
+      "title": "Stabilize ThinLTO module ordering across incremental builds",
+      "number": 168067,
+      "url": "https://github.com/rust-lang/rust/pull/168067",
+      "updated_at": "2026-12-22T15:46:07+00:00",
+      "labels": [
+        {
+          "name": "A-LLVM",
+          "description": "Area: Code generation parts specific to LLVM. Both correctness bugs and optimization-related issues."
+        },
+        {
+          "name": "A-testsuite",
+          "description": "Area: The testsuite used to check the correctness of rustc"
+        },
+        {
+          "name": "T-compiler",
+          "description": "Relevant to the compiler team, which will review and decide on the PR/issue."
+        },
+        {
+          "name": "T-bootstrap",
+          "description": "Relevant to the bootstrap subteam: Rust's build system (x.py and src/bootstrap)"
+        },
+        {
+          "name": "S-waiting-on-review",
+          "description": "Status: Awaiting review from the assignee but also interested parties."
+        },
+        {
+          "name": "A-compiletest",
+          "description": "Area: The compiletest test runner"
+        },
+        {
+          "name": "A-run-make",
+          "description": "Area: port run-make Makefiles to rmake.rs"
+        }
+      ],
+      "days_old": 0
+    },
+    {
       "title": "Stabilize Polonius Alpha",
       "number": 167995,
       "url": "https://github.com/rust-lang/rust/pull/167995",
@@ -1663,7 +1700,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 1
+      "days_old": 2
     },
     {
       "title": "Stabilize `tcp_keepalive`",
@@ -1741,7 +1778,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 9
+      "days_old": 10
     },
     {
       "title": "Stabilize feature `unix_kill_process_group`",
@@ -1836,7 +1873,7 @@
           "description": "Area: Our favorite opsem complication"
         }
       ],
-      "days_old": 33
+      "days_old": 34
     },
     {
       "title": "Stabilize `Vec::repeat{_in}`",
@@ -1906,7 +1943,7 @@
           "description": "Project group: Exploit mitigations"
         }
       ],
-      "days_old": 42
+      "days_old": 43
     },
     {
       "title": "Stabilize `core::time::Duration::as_millis_f{32,64}`",
@@ -1952,7 +1989,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 49
+      "days_old": 50
     },
     {
       "title": "stabilize unchecked_disjoint_bitor",
@@ -2043,7 +2080,7 @@
           "description": "Nominated for discussion during a libs team meeting."
         }
       ],
-      "days_old": 87
+      "days_old": 88
     },
     {
       "title": "Stabilize `std::os::unix::process::CommandExt::chroot` (`process_chroot`)",
@@ -2076,7 +2113,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 92
+      "days_old": 93
     },
     {
       "title": "Stabilize `core::io::{Error(Kind), IoSlice(Mut), Result}`",
@@ -2155,7 +2192,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 171
+      "days_old": 172
     },
     {
       "title": "Stabilize `Rng` and `SystemRng`",
@@ -2226,7 +2263,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 304
+      "days_old": 305
     },
     {
       "title": "Stabilize -Zinstrument-mcount",
@@ -2268,7 +2305,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 320
+      "days_old": 321
     },
     {
       "title": "Stabilize `proc_macro_value` feature",
@@ -2359,7 +2396,7 @@
           "description": "Relevant to the rustdoc-frontend team, which will review and decide on the web UI/UX output."
         }
       ],
-      "days_old": 370
+      "days_old": 371
     },
     {
       "title": "Stabilize the `supertrait_item_shadowing` feature",
@@ -2498,7 +2535,7 @@
           "description": "Status: Waiting on approved PRs to documentation before merging"
         }
       ],
-      "days_old": 548
+      "days_old": 549
     },
     {
       "title": "Stabilize the `breakpoint` function",
@@ -2552,7 +2589,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 567
+      "days_old": 568
     },
     {
       "title": "Stabilize `fn_align`: `#[align(N)]` on functions",
@@ -2593,7 +2630,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 606
+      "days_old": 607
     },
     {
       "title": "Stabilize `offset_of_slice`",
@@ -2618,7 +2655,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 619
+      "days_old": 620
     },
     {
       "title": "Stabilize `derive(CoercePointee)`",
