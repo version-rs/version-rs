@@ -1608,6 +1608,22 @@
           "days_ago": 45
         }
       ]
+    },
+    {
+      "version": "1.103.0",
+      "date": "2027-03-18",
+      "is_unreleased": true,
+      "changelog_md": "",
+      "weight": 18446744073692748031,
+      "branch_date": "2027-01-29",
+      "issues": [
+        {
+          "title": "Tracking issue for release notes of #167397: JoinHandle: mention that is_finished does not account for TLS destructors",
+          "number": 168056,
+          "html_url": "https://github.com/rust-lang/rust/issues/168056",
+          "days_ago": 0
+        }
+      ]
     }
   ],
   "stabilization_prs": [
@@ -1683,7 +1699,7 @@
           "description": "Area: rustc-dev-guide"
         }
       ],
-      "days_old": 0
+      "days_old": 1
     },
     {
       "title": "stabilize `<[MaybeUninit<T>]>::write_filled`",
@@ -1906,7 +1922,7 @@
           "description": "Area: `[T]` and `Vec<T>`"
         }
       ],
-      "days_old": 34
+      "days_old": 35
     },
     {
       "title": "Stabilize stack-protector (try 2)",
@@ -1968,7 +1984,7 @@
           "description": "Area: `std::time`"
         }
       ],
-      "days_old": 45
+      "days_old": 46
     },
     {
       "title": "Stabilize the outline-atomics target feature",
@@ -2010,7 +2026,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 56
+      "days_old": 57
     },
     {
       "title": "Stabilize `#[diagnostic::on_unknown]`",
@@ -2175,7 +2191,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 155
+      "days_old": 156
     },
     {
       "title": "Stabilize `mpmc_channel`",
@@ -2221,7 +2237,7 @@
           "description": "Area: random data generation support"
         }
       ],
-      "days_old": 205
+      "days_old": 206
     },
     {
       "title": "Stabilize `tcp_deferaccept`",
@@ -2284,7 +2300,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 320
+      "days_old": 321
     },
     {
       "title": "Stabilize `refcell_try_map`",
@@ -2359,7 +2375,7 @@
           "description": "Relevant for the Rust-for-Linux project"
         }
       ],
-      "days_old": 353
+      "days_old": 354
     },
     {
       "title": "Stabilize `doc_cfg` feature",
@@ -2445,7 +2461,7 @@
           "description": "Area: compiler-builtins (https://github.com/rust-lang/compiler-builtins)"
         }
       ],
-      "days_old": 410
+      "days_old": 411
     },
     {
       "title": "Stabilize Frontmatter",
@@ -2494,7 +2510,7 @@
           "description": "`#![feature(frontmatter)]`"
         }
       ],
-      "days_old": 424
+      "days_old": 425
     },
     {
       "title": "Stabilize `-Cmin-function-alignment`",
@@ -2692,7 +2708,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 748
+      "days_old": 749
     }
   ],
   "current_versions": {
