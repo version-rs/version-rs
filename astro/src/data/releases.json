@@ -1634,6 +1634,39 @@
   ],
   "stabilization_prs": [
     {
+      "title": "stabilize `gethostname`",
+      "number": 168130,
+      "url": "https://github.com/rust-lang/rust/pull/168130",
+      "updated_at": "2026-12-23T19:36:58+00:00",
+      "labels": [
+        {
+          "name": "O-windows",
+          "description": "Operating system: Windows"
+        },
+        {
+          "name": "S-waiting-on-review",
+          "description": "Status: Awaiting review from the assignee but also interested parties."
+        },
+        {
+          "name": "proposed-final-comment-period",
+          "description": "Proposed to merge/close by relevant subteam, see T-<team> label. Will enter FCP once signed off."
+        },
+        {
+          "name": "disposition-merge",
+          "description": "This issue / PR is in PFCP or FCP with a disposition to merge it."
+        },
+        {
+          "name": "T-libs",
+          "description": "Relevant to the library team, which will review and decide on the PR/issue."
+        },
+        {
+          "name": "A-networking",
+          "description": "Area: `std::net`"
+        }
+      ],
+      "days_old": 0
+    },
+    {
       "title": "Stabilize ThinLTO module ordering across incremental builds",
       "number": 168067,
       "url": "https://github.com/rust-lang/rust/pull/168067",
@@ -1928,7 +1961,7 @@
           "description": "Area: `[T]` and `Vec<T>`"
         }
       ],
-      "days_old": 35
+      "days_old": 36
     },
     {
       "title": "Stabilize stack-protector (try 2)",
@@ -1990,7 +2023,7 @@
           "description": "Area: `std::time`"
         }
       ],
-      "days_old": 46
+      "days_old": 47
     },
     {
       "title": "Stabilize the outline-atomics target feature",
@@ -2036,7 +2069,7 @@
           "description": "Area: `core::num::*` and `std::num::*`, numeric traits and functions for the built-in numeric types"
         }
       ],
-      "days_old": 57
+      "days_old": 58
     },
     {
       "title": "Stabilize `#[diagnostic::on_unknown]`",
@@ -2168,7 +2201,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 133
+      "days_old": 134
     },
     {
       "title": "Stabilize attributes on closure and method call expressions",
@@ -2201,7 +2234,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 156
+      "days_old": 157
     },
     {
       "title": "Stabilize `mpmc_channel`",
@@ -2247,7 +2280,7 @@
           "description": "Area: random data generation support"
         }
       ],
-      "days_old": 206
+      "days_old": 207
     },
     {
       "title": "Stabilize `tcp_deferaccept`",
@@ -2385,7 +2418,7 @@
           "description": "Relevant for the Rust-for-Linux project"
         }
       ],
-      "days_old": 354
+      "days_old": 355
     },
     {
       "title": "Stabilize `doc_cfg` feature",
@@ -2471,7 +2504,7 @@
           "description": "Area: compiler-builtins (https://github.com/rust-lang/compiler-builtins)"
         }
       ],
-      "days_old": 411
+      "days_old": 412
     },
     {
       "title": "Stabilize Frontmatter",
@@ -2520,7 +2553,7 @@
           "description": "`#![feature(frontmatter)]`"
         }
       ],
-      "days_old": 425
+      "days_old": 426
     },
     {
       "title": "Stabilize `-Cmin-function-alignment`",
@@ -2718,7 +2751,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 749
+      "days_old": 750
     }
   ],
   "current_versions": {
