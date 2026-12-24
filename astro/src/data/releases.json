@@ -1489,6 +1489,12 @@
           "days_ago": 34
         },
         {
+          "title": "#[optimize]: keep low opt levels unoptimized",
+          "number": 166002,
+          "html_url": "https://github.com/rust-lang/rust/pull/166002",
+          "days_ago": 37
+        },
+        {
           "title": "Partially stabilize `ptr_alignment_type` as `alignment_type`",
           "number": 153261,
           "html_url": "https://github.com/rust-lang/rust/pull/153261",
@@ -1766,7 +1772,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 29
+      "days_old": 30
     },
     {
       "title": "Stabilize the order of query result encoding by sorting query results during encoding",
@@ -1828,7 +1834,7 @@
           "description": "Area: Our favorite opsem complication"
         }
       ],
-      "days_old": 35
+      "days_old": 36
     },
     {
       "title": "Stabilize `Vec::repeat{_in}`",
@@ -2006,7 +2012,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 82
+      "days_old": 83
     },
     {
       "title": "Stabilize `iter_advance_by`",
@@ -2151,7 +2157,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 173
+      "days_old": 174
     },
     {
       "title": "Stabilize `Rng` and `SystemRng`",
@@ -2264,7 +2270,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 322
+      "days_old": 323
     },
     {
       "title": "Stabilize `proc_macro_value` feature",
