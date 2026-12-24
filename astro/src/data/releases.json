@@ -1550,16 +1550,16 @@
           "description": "Operating system: Windows"
         },
         {
-          "name": "S-waiting-on-review",
-          "description": "Status: Awaiting review from the assignee but also interested parties."
-        },
-        {
           "name": "proposed-final-comment-period",
           "description": "Proposed to merge/close by relevant subteam, see T-<team> label. Will enter FCP once signed off."
         },
         {
           "name": "disposition-merge",
           "description": "This issue / PR is in PFCP or FCP with a disposition to merge it."
+        },
+        {
+          "name": "S-waiting-on-fcp",
+          "description": "Status: PR is in FCP and is awaiting for FCP to complete."
         },
         {
           "name": "T-libs",
@@ -1607,7 +1607,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 1
+      "days_old": 2
     },
     {
       "title": "Stabilize Polonius Alpha",
@@ -1644,7 +1644,7 @@
           "description": "Area: rustc-dev-guide"
         }
       ],
-      "days_old": 2
+      "days_old": 3
     },
     {
       "title": "stabilize `<[MaybeUninit<T>]>::write_filled`",
@@ -1661,7 +1661,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 3
+      "days_old": 4
     },
     {
       "title": "Stabilize `tcp_keepalive`",
@@ -1739,7 +1739,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 11
+      "days_old": 12
     },
     {
       "title": "Stabilize feature `unix_kill_process_group`",
@@ -1867,7 +1867,7 @@
           "description": "Area: `[T]` and `Vec<T>`"
         }
       ],
-      "days_old": 36
+      "days_old": 37
     },
     {
       "title": "Stabilize stack-protector (try 2)",
@@ -1904,7 +1904,7 @@
           "description": "Project group: Exploit mitigations"
         }
       ],
-      "days_old": 44
+      "days_old": 45
     },
     {
       "title": "Stabilize `core::time::Duration::as_millis_f{32,64}`",
@@ -1950,7 +1950,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 51
+      "days_old": 52
     },
     {
       "title": "stabilize unchecked_disjoint_bitor (non-const)",
@@ -2045,7 +2045,7 @@
           "description": "Nominated for discussion during a libs team meeting."
         }
       ],
-      "days_old": 89
+      "days_old": 90
     },
     {
       "title": "Stabilize `std::os::unix::process::CommandExt::chroot` (`process_chroot`)",
@@ -2078,7 +2078,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 94
+      "days_old": 95
     },
     {
       "title": "Stabilize `core::io::{Error(Kind), IoSlice(Mut), Result}`",
@@ -2186,7 +2186,7 @@
           "description": "Area: random data generation support"
         }
       ],
-      "days_old": 207
+      "days_old": 208
     },
     {
       "title": "Stabilize `tcp_deferaccept`",
@@ -2228,7 +2228,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 306
+      "days_old": 307
     },
     {
       "title": "Stabilize -Zinstrument-mcount",
@@ -2249,7 +2249,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 322
+      "days_old": 323
     },
     {
       "title": "Stabilize `refcell_try_map`",
@@ -2361,7 +2361,7 @@
           "description": "Relevant to the rustdoc-frontend team, which will review and decide on the web UI/UX output."
         }
       ],
-      "days_old": 372
+      "days_old": 373
     },
     {
       "title": "Stabilize the `supertrait_item_shadowing` feature",
@@ -2500,7 +2500,7 @@
           "description": "Status: Waiting on approved PRs to documentation before merging"
         }
       ],
-      "days_old": 550
+      "days_old": 551
     },
     {
       "title": "Stabilize the `breakpoint` function",
@@ -2554,7 +2554,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 569
+      "days_old": 570
     },
     {
       "title": "Stabilize `fn_align`: `#[align(N)]` on functions",
@@ -2595,7 +2595,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 608
+      "days_old": 609
     },
     {
       "title": "Stabilize `offset_of_slice`",
@@ -2620,7 +2620,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 621
+      "days_old": 622
     },
     {
       "title": "Stabilize `derive(CoercePointee)`",
