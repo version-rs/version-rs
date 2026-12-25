@@ -1570,7 +1570,7 @@
           "description": "Area: `std::net`"
         }
       ],
-      "days_old": 1
+      "days_old": 2
     },
     {
       "title": "Stabilize ThinLTO module ordering across incremental builds",
@@ -1607,7 +1607,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 2
+      "days_old": 3
     },
     {
       "title": "Stabilize Polonius Alpha",
@@ -1644,7 +1644,7 @@
           "description": "Area: rustc-dev-guide"
         }
       ],
-      "days_old": 3
+      "days_old": 4
     },
     {
       "title": "stabilize `<[MaybeUninit<T>]>::write_filled`",
@@ -1661,7 +1661,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 4
+      "days_old": 5
     },
     {
       "title": "Stabilize `tcp_keepalive`",
@@ -1842,7 +1842,7 @@
           "description": "Area: `[T]` and `Vec<T>`"
         }
       ],
-      "days_old": 37
+      "days_old": 38
     },
     {
       "title": "Stabilize stack-protector (try 2)",
@@ -1879,7 +1879,7 @@
           "description": "Project group: Exploit mitigations"
         }
       ],
-      "days_old": 45
+      "days_old": 46
     },
     {
       "title": "Stabilize `core::time::Duration::as_millis_f{32,64}`",
@@ -2161,7 +2161,7 @@
           "description": "Area: random data generation support"
         }
       ],
-      "days_old": 208
+      "days_old": 209
     },
     {
       "title": "Stabilize `tcp_deferaccept`",
@@ -2224,7 +2224,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 323
+      "days_old": 324
     },
     {
       "title": "Stabilize `refcell_try_map`",
@@ -2385,7 +2385,7 @@
           "description": "Area: compiler-builtins (https://github.com/rust-lang/compiler-builtins)"
         }
       ],
-      "days_old": 413
+      "days_old": 414
     },
     {
       "title": "Stabilize Frontmatter",
@@ -2529,7 +2529,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 570
+      "days_old": 571
     },
     {
       "title": "Stabilize `fn_align`: `#[align(N)]` on functions",
@@ -2570,7 +2570,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 609
+      "days_old": 610
     },
     {
       "title": "Stabilize `offset_of_slice`",
