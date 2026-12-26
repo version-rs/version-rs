@@ -1690,7 +1690,7 @@
           "description": "Area: `std::net`"
         }
       ],
-      "days_old": 10
+      "days_old": 11
     },
     {
       "title": "stabilize c-variadic definitions on sparc",
@@ -1772,7 +1772,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 31
+      "days_old": 32
     },
     {
       "title": "stabilize `Box::new_uninit_in` and `Box::new_zeroed_in`",
@@ -1987,7 +1987,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 84
+      "days_old": 85
     },
     {
       "title": "Stabilize `iter_advance_by`",
@@ -2270,7 +2270,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 326
+      "days_old": 327
     },
     {
       "title": "Stabilize `-Zdebuginfo-compression` as `-Cdebuginfo-compression`",
