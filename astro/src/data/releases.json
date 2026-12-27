@@ -1607,7 +1607,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 4
+      "days_old": 5
     },
     {
       "title": "Stabilize Polonius Alpha",
@@ -1628,23 +1628,39 @@
           "description": "Relevant to the bootstrap subteam: Rust's build system (x.py and src/bootstrap)"
         },
         {
-          "name": "S-waiting-on-author",
-          "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
-        },
-        {
           "name": "T-infra",
           "description": "Relevant to the infrastructure team, which will review and decide on the PR/issue."
+        },
+        {
+          "name": "proposed-final-comment-period",
+          "description": "Proposed to merge/close by relevant subteam, see T-<team> label. Will enter FCP once signed off."
+        },
+        {
+          "name": "S-blocked",
+          "description": "Status: Blocked on something else such as an RFC or other implementation work."
+        },
+        {
+          "name": "disposition-merge",
+          "description": "This issue / PR is in PFCP or FCP with a disposition to merge it."
+        },
+        {
+          "name": "T-types",
+          "description": "Relevant to the types team, which will review and decide on the PR/issue."
         },
         {
           "name": "A-CI",
           "description": "Area: Our Github Actions CI"
         },
         {
+          "name": "A-run-make",
+          "description": "Area: port run-make Makefiles to rmake.rs"
+        },
+        {
           "name": "A-rustc-dev-guide",
           "description": "Area: rustc-dev-guide"
         }
       ],
-      "days_old": 5
+      "days_old": 6
     },
     {
       "title": "stabilize `<[MaybeUninit<T>]>::write_filled`",
@@ -1661,7 +1677,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 6
+      "days_old": 7
     },
     {
       "title": "Stabilize `tcp_keepalive`",
@@ -1842,7 +1858,7 @@
           "description": "Area: `[T]` and `Vec<T>`"
         }
       ],
-      "days_old": 39
+      "days_old": 40
     },
     {
       "title": "Stabilize stack-protector (try 2)",
@@ -1879,7 +1895,7 @@
           "description": "Project group: Exploit mitigations"
         }
       ],
-      "days_old": 47
+      "days_old": 48
     },
     {
       "title": "Stabilize `core::time::Duration::as_millis_f{32,64}`",
@@ -2169,7 +2185,7 @@
           "description": "Area: random data generation support"
         }
       ],
-      "days_old": 210
+      "days_old": 211
     },
     {
       "title": "Stabilize `tcp_deferaccept`",
@@ -2232,7 +2248,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 325
+      "days_old": 326
     },
     {
       "title": "Stabilize `refcell_try_map`",
@@ -2537,7 +2553,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 572
+      "days_old": 573
     },
     {
       "title": "Stabilize `fn_align`: `#[align(N)]` on functions",
@@ -2578,7 +2594,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 611
+      "days_old": 612
     },
     {
       "title": "Stabilize `offset_of_slice`",
@@ -2603,7 +2619,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 624
+      "days_old": 625
     },
     {
       "title": "Stabilize `derive(CoercePointee)`",
