@@ -1570,7 +1570,7 @@
           "description": "Area: `std::net`"
         }
       ],
-      "days_old": 3
+      "days_old": 4
     },
     {
       "title": "Stabilize ThinLTO module ordering across incremental builds",
@@ -1920,7 +1920,7 @@
           "description": "Area: `std::time`"
         }
       ],
-      "days_old": 50
+      "days_old": 51
     },
     {
       "title": "Stabilize the outline-atomics target feature",
@@ -1974,7 +1974,7 @@
           "description": "Area: `core::num::*` and `std::num::*`, numeric traits and functions for the built-in numeric types"
         }
       ],
-      "days_old": 61
+      "days_old": 62
     },
     {
       "title": "Stabilize `#[diagnostic::on_unknown]`",
@@ -2106,7 +2106,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 137
+      "days_old": 138
     },
     {
       "title": "Stabilize attributes on closure and method call expressions",
@@ -2139,7 +2139,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 160
+      "days_old": 161
     },
     {
       "title": "Stabilize `mpmc_channel`",
@@ -2323,7 +2323,7 @@
           "description": "Relevant for the Rust-for-Linux project"
         }
       ],
-      "days_old": 358
+      "days_old": 359
     },
     {
       "title": "Stabilize `doc_cfg` feature",
@@ -2409,7 +2409,7 @@
           "description": "Area: compiler-builtins (https://github.com/rust-lang/compiler-builtins)"
         }
       ],
-      "days_old": 415
+      "days_old": 416
     },
     {
       "title": "Stabilize Frontmatter",
@@ -2458,7 +2458,7 @@
           "description": "`#![feature(frontmatter)]`"
         }
       ],
-      "days_old": 429
+      "days_old": 430
     },
     {
       "title": "Stabilize `-Cmin-function-alignment`",
@@ -2656,7 +2656,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 753
+      "days_old": 754
     }
   ],
   "current_versions": {
