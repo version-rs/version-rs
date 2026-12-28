@@ -1570,7 +1570,7 @@
           "description": "Area: `std::net`"
         }
       ],
-      "days_old": 4
+      "days_old": 5
     },
     {
       "title": "Stabilize ThinLTO module ordering across incremental builds",
@@ -1607,7 +1607,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 5
+      "days_old": 6
     },
     {
       "title": "Stabilize Polonius Alpha",
@@ -1660,7 +1660,7 @@
           "description": "Area: rustc-dev-guide"
         }
       ],
-      "days_old": 6
+      "days_old": 7
     },
     {
       "title": "stabilize `<[MaybeUninit<T>]>::write_filled`",
@@ -1677,7 +1677,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 7
+      "days_old": 8
     },
     {
       "title": "Stabilize `tcp_keepalive`",
@@ -1755,7 +1755,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 15
+      "days_old": 16
     },
     {
       "title": "Stabilize feature `unix_kill_process_group`",
@@ -1858,7 +1858,7 @@
           "description": "Area: `[T]` and `Vec<T>`"
         }
       ],
-      "days_old": 40
+      "days_old": 41
     },
     {
       "title": "Stabilize stack-protector (try 2)",
@@ -1895,7 +1895,7 @@
           "description": "Project group: Exploit mitigations"
         }
       ],
-      "days_old": 48
+      "days_old": 49
     },
     {
       "title": "Stabilize `core::time::Duration::as_millis_f{32,64}`",
@@ -1920,7 +1920,7 @@
           "description": "Area: `std::time`"
         }
       ],
-      "days_old": 51
+      "days_old": 52
     },
     {
       "title": "Stabilize the outline-atomics target feature",
@@ -1941,7 +1941,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 55
+      "days_old": 56
     },
     {
       "title": "stabilize unchecked_disjoint_bitor (non-const)",
@@ -1974,7 +1974,7 @@
           "description": "Area: `core::num::*` and `std::num::*`, numeric traits and functions for the built-in numeric types"
         }
       ],
-      "days_old": 62
+      "days_old": 63
     },
     {
       "title": "Stabilize `#[diagnostic::on_unknown]`",
@@ -2044,7 +2044,7 @@
           "description": "Nominated for discussion during a libs team meeting."
         }
       ],
-      "days_old": 93
+      "days_old": 94
     },
     {
       "title": "Stabilize `std::os::unix::process::CommandExt::chroot` (`process_chroot`)",
@@ -2077,7 +2077,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 98
+      "days_old": 99
     },
     {
       "title": "Stabilize `core::io::{Error(Kind), IoSlice(Mut), Result}`",
@@ -2106,7 +2106,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 138
+      "days_old": 139
     },
     {
       "title": "Stabilize attributes on closure and method call expressions",
@@ -2139,7 +2139,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 161
+      "days_old": 162
     },
     {
       "title": "Stabilize `mpmc_channel`",
@@ -2185,7 +2185,7 @@
           "description": "Area: random data generation support"
         }
       ],
-      "days_old": 211
+      "days_old": 212
     },
     {
       "title": "Stabilize `tcp_deferaccept`",
@@ -2227,7 +2227,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 310
+      "days_old": 311
     },
     {
       "title": "Stabilize -Zinstrument-mcount",
@@ -2248,7 +2248,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 326
+      "days_old": 327
     },
     {
       "title": "Stabilize `refcell_try_map`",
@@ -2323,7 +2323,7 @@
           "description": "Relevant for the Rust-for-Linux project"
         }
       ],
-      "days_old": 359
+      "days_old": 360
     },
     {
       "title": "Stabilize `doc_cfg` feature",
@@ -2409,7 +2409,7 @@
           "description": "Area: compiler-builtins (https://github.com/rust-lang/compiler-builtins)"
         }
       ],
-      "days_old": 416
+      "days_old": 417
     },
     {
       "title": "Stabilize Frontmatter",
@@ -2458,7 +2458,7 @@
           "description": "`#![feature(frontmatter)]`"
         }
       ],
-      "days_old": 430
+      "days_old": 431
     },
     {
       "title": "Stabilize `-Cmin-function-alignment`",
@@ -2553,7 +2553,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 573
+      "days_old": 574
     },
     {
       "title": "Stabilize `fn_align`: `#[align(N)]` on functions",
@@ -2594,7 +2594,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 612
+      "days_old": 613
     },
     {
       "title": "Stabilize `offset_of_slice`",
@@ -2619,7 +2619,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 625
+      "days_old": 626
     },
     {
       "title": "Stabilize `derive(CoercePointee)`",
@@ -2656,7 +2656,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 754
+      "days_old": 755
     }
   ],
   "current_versions": {
