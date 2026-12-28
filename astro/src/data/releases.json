@@ -1788,7 +1788,7 @@
           "description": "Operating system: Unix-like"
         }
       ],
-      "days_old": 33
+      "days_old": 34
     },
     {
       "title": "stabilize `Box::new_uninit_in` and `Box::new_zeroed_in`",
@@ -1825,7 +1825,7 @@
           "description": "Area: Our favorite opsem complication"
         }
       ],
-      "days_old": 39
+      "days_old": 40
     },
     {
       "title": "Stabilize `Vec::repeat{_in}`",
@@ -2011,7 +2011,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 86
+      "days_old": 87
     },
     {
       "title": "Stabilize `iter_advance_by`",
@@ -2156,7 +2156,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 177
+      "days_old": 178
     },
     {
       "title": "Stabilize `Rng` and `SystemRng`",
@@ -2269,7 +2269,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 326
+      "days_old": 327
     },
     {
       "title": "Stabilize `proc_macro_value` feature",
@@ -2360,7 +2360,7 @@
           "description": "Relevant to the rustdoc-frontend team, which will review and decide on the web UI/UX output."
         }
       ],
-      "days_old": 376
+      "days_old": 377
     },
     {
       "title": "Stabilize the `supertrait_item_shadowing` feature",
@@ -2499,7 +2499,7 @@
           "description": "Status: Waiting on approved PRs to documentation before merging"
         }
       ],
-      "days_old": 554
+      "days_old": 555
     },
     {
       "title": "Stabilize the `breakpoint` function",
