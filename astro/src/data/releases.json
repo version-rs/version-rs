@@ -1524,6 +1524,12 @@
       "release_name": "nightly",
       "issues": [
         {
+          "title": "stabilize `Box::new_uninit_in` and `Box::new_zeroed_in`",
+          "number": 166148,
+          "html_url": "https://github.com/rust-lang/rust/pull/166148",
+          "days_ago": 0
+        },
+        {
           "title": "Document that SocketAddrV6 flowinfo is OS-dependent",
           "number": 166789,
           "html_url": "https://github.com/rust-lang/rust/pull/166789",
@@ -1710,7 +1716,7 @@
           "description": "Area: `std::net`"
         }
       ],
-      "days_old": 14
+      "days_old": 15
     },
     {
       "title": "stabilize c-variadic definitions on sparc",
@@ -1760,80 +1766,6 @@
         }
       ],
       "days_old": 17
-    },
-    {
-      "title": "Stabilize feature `unix_kill_process_group`",
-      "number": 166442,
-      "url": "https://github.com/rust-lang/rust/pull/166442",
-      "updated_at": "2026-11-24T08:10:13+00:00",
-      "labels": [
-        {
-          "name": "S-waiting-on-bors",
-          "description": "Status: Waiting on bors to run and complete tests. Bors will change the label on completion."
-        },
-        {
-          "name": "disposition-merge",
-          "description": "This issue / PR is in PFCP or FCP with a disposition to merge it."
-        },
-        {
-          "name": "finished-final-comment-period",
-          "description": "The final comment period is finished for this PR / Issue."
-        },
-        {
-          "name": "T-libs",
-          "description": "Relevant to the library team, which will review and decide on the PR/issue."
-        },
-        {
-          "name": "to-announce",
-          "description": "Announce this issue on triage meeting"
-        },
-        {
-          "name": "O-unix",
-          "description": "Operating system: Unix-like"
-        }
-      ],
-      "days_old": 35
-    },
-    {
-      "title": "stabilize `Box::new_uninit_in` and `Box::new_zeroed_in`",
-      "number": 166148,
-      "url": "https://github.com/rust-lang/rust/pull/166148",
-      "updated_at": "2026-11-18T11:33:59+00:00",
-      "labels": [
-        {
-          "name": "A-allocators",
-          "description": "Area: Custom and system allocators"
-        },
-        {
-          "name": "relnotes",
-          "description": "Marks issues that should be documented in the release notes of the next release."
-        },
-        {
-          "name": "S-waiting-on-bors",
-          "description": "Status: Waiting on bors to run and complete tests. Bors will change the label on completion."
-        },
-        {
-          "name": "disposition-merge",
-          "description": "This issue / PR is in PFCP or FCP with a disposition to merge it."
-        },
-        {
-          "name": "finished-final-comment-period",
-          "description": "The final comment period is finished for this PR / Issue."
-        },
-        {
-          "name": "T-libs",
-          "description": "Relevant to the library team, which will review and decide on the PR/issue."
-        },
-        {
-          "name": "to-announce",
-          "description": "Announce this issue on triage meeting"
-        },
-        {
-          "name": "A-box",
-          "description": "Area: Our favorite opsem complication"
-        }
-      ],
-      "days_old": 41
     },
     {
       "title": "Stabilize `Vec::repeat{_in}`",
@@ -2015,7 +1947,7 @@
           "description": "This language change needs an approved Reference PR to proceed."
         }
       ],
-      "days_old": 88
+      "days_old": 89
     },
     {
       "title": "Stabilize `iter_advance_by`",
