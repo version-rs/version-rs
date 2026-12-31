@@ -1444,73 +1444,73 @@
           "title": "Tracking issue for release notes of #167041: use deep fake borrows for patterns that compare against constants in aggregate",
           "number": 167674,
           "html_url": "https://github.com/rust-lang/rust/issues/167674",
-          "days_ago": 14
+          "days_ago": 15
         },
         {
           "title": "Error when `#[export_name]` is used on invalid targets",
           "number": 166351,
           "html_url": "https://github.com/rust-lang/rust/pull/166351",
-          "days_ago": 17
+          "days_ago": 18
         },
         {
           "title": "Check privacy in anon const bodies",
           "number": 166791,
           "html_url": "https://github.com/rust-lang/rust/pull/166791",
-          "days_ago": 23
+          "days_ago": 24
         },
         {
           "title": "Fix x86 argument passing ABI for small integers",
           "number": 167002,
           "html_url": "https://github.com/rust-lang/rust/pull/167002",
-          "days_ago": 23
+          "days_ago": 24
         },
         {
           "title": "stabilize `-Znext-solver=globally`",
           "number": 164209,
           "html_url": "https://github.com/rust-lang/rust/pull/164209",
-          "days_ago": 26
+          "days_ago": 27
         },
         {
           "title": "Stabilize `float_bits_const` (`fN::BITS`)",
           "number": 154065,
           "html_url": "https://github.com/rust-lang/rust/pull/154065",
-          "days_ago": 36
+          "days_ago": 37
         },
         {
           "title": "Enable static-pie on all Musl targets",
           "number": 166191,
           "html_url": "https://github.com/rust-lang/rust/pull/166191",
-          "days_ago": 37
+          "days_ago": 38
         },
         {
           "title": "Remove ebadf handling from stdio",
           "number": 166117,
           "html_url": "https://github.com/rust-lang/rust/pull/166117",
-          "days_ago": 40
+          "days_ago": 41
         },
         {
           "title": "#[optimize]: keep low opt levels unoptimized",
           "number": 166002,
           "html_url": "https://github.com/rust-lang/rust/pull/166002",
-          "days_ago": 43
+          "days_ago": 44
         },
         {
           "title": "Partially stabilize `ptr_alignment_type` as `alignment_type`",
           "number": 153261,
           "html_url": "https://github.com/rust-lang/rust/pull/153261",
-          "days_ago": 50
+          "days_ago": 51
         },
         {
           "title": "Lower #[no_mangle] to #[symbol_name]/#[link_name]",
           "number": 159374,
           "html_url": "https://github.com/rust-lang/rust/pull/159374",
-          "days_ago": 53
+          "days_ago": 54
         },
         {
           "title": "Drop array elements in order after a partial move",
           "number": 165037,
           "html_url": "https://github.com/rust-lang/rust/pull/165037",
-          "days_ago": 53
+          "days_ago": 54
         }
       ]
     },
@@ -1527,19 +1527,19 @@
           "title": "stabilize `Box::new_uninit_in` and `Box::new_zeroed_in`",
           "number": 166148,
           "html_url": "https://github.com/rust-lang/rust/pull/166148",
-          "days_ago": 0
+          "days_ago": 1
         },
         {
           "title": "Document that SocketAddrV6 flowinfo is OS-dependent",
           "number": 166789,
           "html_url": "https://github.com/rust-lang/rust/pull/166789",
-          "days_ago": 7
+          "days_ago": 8
         },
         {
           "title": "Tracking issue for release notes of #167397: JoinHandle: mention that is_finished does not account for TLS destructors",
           "number": 168056,
           "html_url": "https://github.com/rust-lang/rust/issues/168056",
-          "days_ago": 8
+          "days_ago": 9
         }
       ]
     }
@@ -1716,7 +1716,7 @@
           "description": "Area: `std::net`"
         }
       ],
-      "days_old": 15
+      "days_old": 16
     },
     {
       "title": "stabilize c-variadic definitions on sparc",
@@ -2138,7 +2138,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 269
+      "days_old": 270
     },
     {
       "title": "Stabilize rustdoc `--merge` `--parts-out-dir`, and `--include-parts-dir` options",
@@ -2230,7 +2230,7 @@
           "description": "Relevant to the library team, which will review and decide on the PR/issue."
         }
       ],
-      "days_old": 331
+      "days_old": 332
     },
     {
       "title": "Stabilize `-Zdebuginfo-compression` as `-Cdebuginfo-compression`",
@@ -2468,7 +2468,7 @@
           "description": "Status: Awaiting decision from T-lang"
         }
       ],
-      "days_old": 567
+      "days_old": 568
     },
     {
       "title": "Stabilize `feature(more_qualified_paths)`",
