@@ -1576,7 +1576,7 @@
           "description": "Area: `std::net`"
         }
       ],
-      "days_old": 7
+      "days_old": 8
     },
     {
       "title": "Stabilize ThinLTO module ordering across incremental builds",
@@ -1613,7 +1613,7 @@
           "description": "Area: port run-make Makefiles to rmake.rs"
         }
       ],
-      "days_old": 8
+      "days_old": 9
     },
     {
       "title": "Stabilize Polonius Alpha",
@@ -1666,7 +1666,7 @@
           "description": "Area: rustc-dev-guide"
         }
       ],
-      "days_old": 9
+      "days_old": 10
     },
     {
       "title": "stabilize `<[MaybeUninit<T>]>::write_filled`",
@@ -1687,7 +1687,7 @@
           "description": "Status: Awaiting decision from T-libs"
         }
       ],
-      "days_old": 10
+      "days_old": 11
     },
     {
       "title": "Stabilize `tcp_keepalive`",
@@ -1798,7 +1798,7 @@
           "description": "Area: `[T]` and `Vec<T>`"
         }
       ],
-      "days_old": 43
+      "days_old": 44
     },
     {
       "title": "Stabilize stack-protector (try 2)",
@@ -1835,7 +1835,7 @@
           "description": "Project group: Exploit mitigations"
         }
       ],
-      "days_old": 51
+      "days_old": 52
     },
     {
       "title": "Stabilize `core::time::Duration::as_millis_f{32,64}`",
@@ -1860,7 +1860,7 @@
           "description": "Area: `std::time`"
         }
       ],
-      "days_old": 54
+      "days_old": 55
     },
     {
       "title": "Stabilize the outline-atomics target feature",
@@ -2075,7 +2075,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 164
+      "days_old": 165
     },
     {
       "title": "Stabilize `mpmc_channel`",
@@ -2121,7 +2121,7 @@
           "description": "Area: random data generation support"
         }
       ],
-      "days_old": 214
+      "days_old": 215
     },
     {
       "title": "Stabilize `tcp_deferaccept`",
@@ -2184,7 +2184,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 329
+      "days_old": 330
     },
     {
       "title": "Stabilize `refcell_try_map`",
@@ -2259,7 +2259,7 @@
           "description": "Relevant for the Rust-for-Linux project"
         }
       ],
-      "days_old": 362
+      "days_old": 363
     },
     {
       "title": "Stabilize `doc_cfg` feature",
@@ -2345,7 +2345,7 @@
           "description": "Area: compiler-builtins (https://github.com/rust-lang/compiler-builtins)"
         }
       ],
-      "days_old": 419
+      "days_old": 420
     },
     {
       "title": "Stabilize Frontmatter",
@@ -2394,7 +2394,7 @@
           "description": "`#![feature(frontmatter)]`"
         }
       ],
-      "days_old": 433
+      "days_old": 434
     },
     {
       "title": "Stabilize `-Cmin-function-alignment`",
@@ -2489,7 +2489,7 @@
           "description": "Status: This is awaiting some action (such as code changes or more information) from the author."
         }
       ],
-      "days_old": 576
+      "days_old": 577
     },
     {
       "title": "Stabilize `fn_align`: `#[align(N)]` on functions",
@@ -2530,7 +2530,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 615
+      "days_old": 616
     },
     {
       "title": "Stabilize `offset_of_slice`",
@@ -2592,7 +2592,7 @@
           "description": "Items that are on lang's radar and will need eventual work or consideration."
         }
       ],
-      "days_old": 757
+      "days_old": 758
     }
   ],
   "current_versions": {
